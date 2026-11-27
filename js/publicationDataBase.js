@@ -113,7 +113,7 @@ async function showByYear(fullNameSwitch) {
 }
 
 async function showByTopic(fullNameSwitch) {
-    await showByKey(fullNameSwitch, "topic", ["3D Concrete Printing", "Structural Systems by 3D Concrete Printing", "Multi-Material Extrusion", "Polyhedral Graphic Statics", "Data-Driven Design"]);
+    await showByKey(fullNameSwitch, "topic", ["3D Concrete Printing", "Structural Systems by 3D Concrete Printing", "Polyhedral Graphic Statics", "Multi-Material Extrusion", "Data-Driven Design"]);
 }
 
 async function showByType(fullNameSwitch) {

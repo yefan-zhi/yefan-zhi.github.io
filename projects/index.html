@@ -9,23 +9,44 @@
     <!-- 在 CSS 加载前尽早设置 <html data-theme>，避免暗色闪白；没点过按钮时跟随系统并实时监听，点过后按 localStorage.darkmode 固定（沿用 darkmode.js 的键名） -->
     <!-- Set <html data-theme> before CSS loads to avoid a white flash; follow the OS (live) until the button is clicked, then stick to localStorage.darkmode (same key as darkmode.js) -->
     
+    
+    
+    
+    
     <meta name="color-scheme" content="light dark">
     <script>
         (function () {
+            var root = document.documentElement;
             var mq = window.matchMedia('(prefers-color-scheme: dark)');
-            function stored() { try { return localStorage.getItem('darkmode'); } catch (e) { return null; } }
+            var MODES = ['auto', 'light', 'dark'];
+            function getMode() {
+                var m = null;
+                try { m = localStorage.getItem('themeMode'); } catch (e) {}
+                return MODES.indexOf(m) >= 0 ? m : 'auto';
+            }
             function apply() {
-                var s = stored();
-                var dark = s === null ? mq.matches : s === 'true';
-                document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+                var mode = getMode();
+                var dark = mode === 'auto' ? mq.matches : mode === 'dark';
+                root.setAttribute('data-theme', dark ? 'dark' : 'light');
+                root.setAttribute('data-theme-mode', mode);
+                var btn = document.querySelector('.theme-toggle');
+                if (btn) {
+                    var label = { auto: 'Theme: follow system', light: 'Theme: light', dark: 'Theme: dark' }[mode];
+                    btn.setAttribute('title', label);
+                    btn.setAttribute('aria-label', label);
+                }
             }
             apply();
-            var onChange = function () { if (stored() === null) apply(); };
+            document.addEventListener('DOMContentLoaded', apply);
+            var onChange = function () { if (getMode() === 'auto') apply(); };
             if (mq.addEventListener) mq.addEventListener('change', onChange); else if (mq.addListener) mq.addListener(onChange);
             window.__toggleTheme = function () {
-                var dark = document.documentElement.getAttribute('data-theme') !== 'dark';
-                document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-                try { localStorage.setItem('darkmode', String(dark)); } catch (e) {}
+                var next = MODES[(MODES.indexOf(getMode()) + 1) % MODES.length];
+                try {
+                    if (next === 'auto') localStorage.removeItem('themeMode');
+                    else localStorage.setItem('themeMode', next);
+                } catch (e) {}
+                apply();
             };
         })();
     </script>
@@ -338,7 +359,11 @@
         
         
         
-        <button class="theme-toggle" type="button" aria-label="Toggle dark mode" onclick="window.__toggleTheme && window.__toggleTheme()">🌓</button>
+        
+        
+        
+        
+        <button class="theme-toggle" type="button" aria-label="Theme: follow system" title="Theme: follow system" onclick="window.__toggleTheme && window.__toggleTheme()"></button>
         
         
         <div class="paper">

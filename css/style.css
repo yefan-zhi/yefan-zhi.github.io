@@ -832,3 +832,14 @@ margin-left: 10px; /* 调整a标签和span之间的距离 */
         display: none;
     }
 }
+/* 新增：按 <html data-theme-mode> 显示三态图标（🌓 跟随系统 / ☀️ 亮 / 🌙 暗），CSS 渲染避免加载时图标闪变 */
+/* New: show the 3-state icon from <html data-theme-mode> (🌓 auto / ☀️ light / 🌙 dark); done in CSS so the icon doesn't flicker on load */
+.theme-toggle::before {
+    content: "🌓";
+}
+html[data-theme-mode="light"] .theme-toggle::before {
+    content: "☀️";
+}
+html[data-theme-mode="dark"] .theme-toggle::before {
+    content: "🌙";
+}

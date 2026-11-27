@@ -9,23 +9,44 @@
     <!-- 在 CSS 加载前尽早设置 <html data-theme>，避免暗色闪白；没点过按钮时跟随系统并实时监听，点过后按 localStorage.darkmode 固定（沿用 darkmode.js 的键名） -->
     <!-- Set <html data-theme> before CSS loads to avoid a white flash; follow the OS (live) until the button is clicked, then stick to localStorage.darkmode (same key as darkmode.js) -->
     
+    
+    
+    
+    
     <meta name="color-scheme" content="light dark">
     <script>
         (function () {
+            var root = document.documentElement;
             var mq = window.matchMedia('(prefers-color-scheme: dark)');
-            function stored() { try { return localStorage.getItem('darkmode'); } catch (e) { return null; } }
+            var MODES = ['auto', 'light', 'dark'];
+            function getMode() {
+                var m = null;
+                try { m = localStorage.getItem('themeMode'); } catch (e) {}
+                return MODES.indexOf(m) >= 0 ? m : 'auto';
+            }
             function apply() {
-                var s = stored();
-                var dark = s === null ? mq.matches : s === 'true';
-                document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+                var mode = getMode();
+                var dark = mode === 'auto' ? mq.matches : mode === 'dark';
+                root.setAttribute('data-theme', dark ? 'dark' : 'light');
+                root.setAttribute('data-theme-mode', mode);
+                var btn = document.querySelector('.theme-toggle');
+                if (btn) {
+                    var label = { auto: 'Theme: follow system', light: 'Theme: light', dark: 'Theme: dark' }[mode];
+                    btn.setAttribute('title', label);
+                    btn.setAttribute('aria-label', label);
+                }
             }
             apply();
-            var onChange = function () { if (stored() === null) apply(); };
+            document.addEventListener('DOMContentLoaded', apply);
+            var onChange = function () { if (getMode() === 'auto') apply(); };
             if (mq.addEventListener) mq.addEventListener('change', onChange); else if (mq.addListener) mq.addListener(onChange);
             window.__toggleTheme = function () {
-                var dark = document.documentElement.getAttribute('data-theme') !== 'dark';
-                document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-                try { localStorage.setItem('darkmode', String(dark)); } catch (e) {}
+                var next = MODES[(MODES.indexOf(getMode()) + 1) % MODES.length];
+                try {
+                    if (next === 'auto') localStorage.removeItem('themeMode');
+                    else localStorage.setItem('themeMode', next);
+                } catch (e) {}
+                apply();
             };
         })();
     </script>
@@ -338,7 +359,11 @@
         
         
         
-        <button class="theme-toggle" type="button" aria-label="Toggle dark mode" onclick="window.__toggleTheme && window.__toggleTheme()">🌓</button>
+        
+        
+        
+        
+        <button class="theme-toggle" type="button" aria-label="Theme: follow system" title="Theme: follow system" onclick="window.__toggleTheme && window.__toggleTheme()"></button>
         
         
         <div class="paper">
@@ -403,7 +428,11 @@
 
 <h1 id="research-interests">Research Interests</h1>
 
-<p>My research centers on the <em>design automation for architectural 3D printing</em>. Adopting an interdisciplinary approach that bridges design-for-manufacturing, structural design and engineering, and material science, it enables the efficient construction of multifunctional architectural systems.</p>
+<!-- My research centers on the *design automation for architectural 3D printing*. Adopting an interdisciplinary approach that bridges design-for-manufacturing, structural design and engineering, and material science, it enables the efficient construction of multifunctional architectural systems. -->
+
+<!-- Adopting an interdisciplinary approach that bridges design-for-manufacturing, structural design and engineering, and material science, it enables the efficient construction of multifunctional architectural systems. -->
+
+<p>My research applies <em>computational methods</em> to develop <em>accessible paradigms</em> for <em>the design and fabrication of efficient, functional structures</em>.</p>
 <!-- My research interests are outlined in the following diagram. The four components form a road map that guides my collaborators and me in integrating design-for-manufacturing strategies and computational form-finding methods to realize advanced structural systems. -->
 
 <div style="position: relative; max-width: 800px; margin: 0 auto; padding-top: 24px">
@@ -436,12 +465,12 @@
 
 <!-- The use of 3D concrete printing allowed for the effective realization of innovative structural systems that integrate efficient funicular geometries with tailored functionality. By connecting form-finding results with toolpath design and optimization methods, we have designed and fabricated *post-tensioned concrete beam and floor structures* at multiple scales, achieving *minimal mass* and *maximized surface area*. The prototypes exhibit high geometric fidelity and load-bearing capacity. -->
 
-<p>3DCP allowed for the effective realization of innovative, <em>complex</em> structural systems that integrate <em>efficient funicular geometries</em> with <em>tailored functionality</em>. <em>Large porous objects</em> that would otherwise require sophisticated formwork can be directly printed with minimal material use and high geometric fidelity using my method<sup><a href="#ToolpathOptimizationofComplex 3D">1</a></sup>. By connecting form-finding results with toolpath design and optimization methods and <em>precisely embedding reinforcement conduits</em>, my collaborators and I have designed and fabricated <em>post-tensioned concrete beams</em><sup><a href="#Design-to-FabricationWorkflowfor3DConcrete">2</a>,<a href="#Diamanti3D-Printed,Post-TensionedConcreteCanopy">3</a></sup>  at multiple scales. Through nonplanar printing and dimensional-accuracy control methods, we extend this approach to build <em>two-way post-tensioned modular floors</em><sup><a href="#ToolpathOptimizationforaPost-Tensioned">4</a></sup>. With <em>minimal mass and maximized surface area</em>, these efficient structures can be printed using carbon-absorbing concrete to reduce their carbon footprint and save operational energy related to thermal comfort throughout their life cycle.</p>
+<p>3DCP allowed for the effective realization of innovative, <em>modular</em> structural systems that integrate <em>efficient funicular geometries</em> with <em>tailored functionality</em>. The <em>geometrically complex</em> components that would otherwise require sophisticated formwork and intensive labor can be directly printed with minimal material use and high fidelity using my method<sup><a href="#ToolpathOptimizationofComplex 3D">1</a></sup>. By connecting form-finding results with toolpath design and optimization methods and <em>precisely embedding reinforcement conduits</em>, my collaborators and I have designed and fabricated <em>post-tensioned concrete beams</em><sup><a href="#Design-to-FabricationWorkflowfor3DConcrete">2</a>,<a href="#Diamanti3D-Printed,Post-TensionedConcreteCanopy">3</a></sup>  at multiple scales. Through nonplanar printing and dimensional-accuracy control methods, we extend this approach to build <em>two-way post-tensioned modular floors</em><sup><a href="#ToolpathOptimizationforaPost-Tensioned">4</a>,<a href="#3D-PrintedDual-BandedPost-TensionedFunicularConcrete">5</a></sup>. With <em>minimal mass and maximized surface area</em>, these efficient structures can be printed using carbon-absorbing concrete to <em>reduce carbon footprint and save operational energy</em> for thermal comfort throughout their life cycles.</p>
 <p>Selected Publications <span class="c1" style="font-size: 1rem;line-height: 1.2;font-weight: 400;">&#x2F; <span class="structuralSystemsBy3dConcrete name-tab active" onclick="showResearchName(event, 'structuralSystemsBy3dConcrete')">[Short Names]</span> <span class="structuralSystemsBy3dConcrete name-tab" id="structuralSystemsBy3dConcrete-full-name" onclick="showResearchName(event, 'structuralSystemsBy3dConcrete')">[Full Names]</span></span></p>
 <div id="structuralSystemsBy3dConcrete"></div>
 
 
-<h2 id="polyhedral-graphic-statics" style="!important; padding-top: 36px;">Polyhedral Graphic Statics</h2>
+<h2 id="polyhedral-graphic-statics" style="!important; padding-top: 36px;">Accessible and Buildable Form-Finding by Polyhedral Graphic Statics</h2>
 
 <!-- tension-compression combined -->
 <!-- data structures for -->
@@ -461,7 +490,7 @@
 
 <!-- Multi-material extrusion allows complex forms to have locally tailored materials. We propose *modeling methods* that embed material information in a 3D-printable object referring to sources such as force distribution (e.g. the result of PGS) and local functionalities (e.g. variable insulation or stiffness). Leveraging *an integrated gradient multi-material extrusion system* and *toolpath design methods*, we produce multi-material obejcts with high fidelity and minimal waste, contributing to the efficient fabrication of multi-mateiral light-weight, functional structures. -->
 
-<p>Multi-material extrusion allows complex forms to have <em>locally tailored materials</em><sup><a href="#PrototypingHigh-FidelityMultifunctionalObjectsUsing">1</a></sup>. I have created <em>modeling methods</em> that encode <em>gradient material information</em> in 3D-printable objects, and developed <em>toolpath planning algorithms</em> for gradient multi-material extrusion that <em>maximize material fidelity and minimize waste</em><sup><a href="#As-Continuous-As-PossibleMulti-MaterialExtrusionwithGradient">2</a></sup>. With collaborators in hardware and material development, we have designed and fabricated multi-material objects that are <em>structurally efficient</em><sup><a href="#ContinuousMulti-Filament3DPrintingfor">3</a></sup> and carry local functionalities such as <em>variable insulation</em><sup><a href="#FunctionallyGradedArchitecturalMaterialsIntegrated">4</a></sup>.</p>
+<p><em>Multi-material extrusion with gradient composition and transition</em> allows complex forms to have <em>locally tailored materials</em> without compromising structural integrity. I have created <em>modeling methods</em> that encode <em>gradient material information</em> in 3D-printable objects, and developed <em>toolpath planning algorithms</em> for gradient multi-material extrusion that <em>maximize material fidelity and minimize waste</em><sup><a href="#As-Continuous-As-PossibleMulti-MaterialExtrusionwithGradient">1</a></sup>. With collaborators in hardware and material development<sup><a href="#PrototypingHigh-FidelityMultifunctionalObjectsUsing">2</a></sup>, we have designed and fabricated multi-material objects that are <em>structurally efficient</em><sup><a href="#ContinuousMulti-Filament3DPrintingfor">3</a></sup> and carry local functionalities such as <em>variable insulation</em><sup><a href="#FunctionallyGradedArchitecturalMaterialsIntegrated">4</a></sup> and <em>variable stiffness</em><sup><a href="#EmbodiedMaterialGradientsReframing3D-Printed">5</a></sup>. By introducing active material, the method also realizes <em>large-scale 4D printing</em><sup><a href="#3D-PrintedMulti-MaterialDeployableStructuresProgrammable">6</a></sup> where the printed objects can self-fold&#x2F;morph over time.</p>
 <p>Selected Publications <span class="c1" style="font-size: 1rem;line-height: 1.2;font-weight: 400;">&#x2F; <span class="modelingAndToolpathDesignFor name-tab active" onclick="showResearchName(event, 'modelingAndToolpathDesignFor')">[Short Names]</span> <span class="modelingAndToolpathDesignFor name-tab" id="modelingAndToolpathDesignFor-full-name" onclick="showResearchName(event, 'modelingAndToolpathDesignFor')">[Full Names]</span></span></p>
 <div id="modelingAndToolpathDesignFor"></div>
 
