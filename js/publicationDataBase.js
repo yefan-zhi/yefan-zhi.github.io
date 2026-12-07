@@ -78,10 +78,14 @@ function renderItem(pub, fullNames) {
 
     var shortTitleWords = pub.title.replace(':', '').split(' ').slice(0, 5);
     var anchorId = shortTitleWords.join("");
+    // <img src="/index/${shortTitleWords.join(' ')}.jpg" alt="${pub.title}"/>
+    // 论文图片已移至 publications 目录；research 页面也调用此函数，因此使用绝对路径
+    // Publication images moved to the publications folder; absolute path because the research page also uses this function
+    var imageSrc = `/publications/${shortTitleWords.join(' ')}.jpg`;
     return `<!-- id=${pub.id} type_key=${pub.type_key} -->
 <div class="image-text-container" id="${anchorId}">
 <div>
-<img src="/index/${shortTitleWords.join(' ')}.jpg" alt="${pub.title}"/>
+<img src="${imageSrc}" alt="${pub.title}"/>
 </div>
 <div><p><strong>${pub.title}</strong><br><span class="authors-short" style="display:${shortDisplay};">${authorsShort}</span><span class="authors-full" style="display:${fullDisplay};">${authorsFull}</span><br><span class="c1">${c1}</span></p>
 </div>
