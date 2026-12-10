@@ -209,8 +209,18 @@ function refreshSelectedWithData(keyString, publications, research) {
     var container = document.getElementById(keyString);
     const titles = research.find(r => r.name === keyString).titles;
     var pubs = [];
+    // for (var i = 0; i < titles.length; i++) {
+    //     pubs.push(publications.find(r => r.title === titles[i]));
+    // }
+    // 找不到标题时跳过并警告，避免 renderItem 报错导致整个页面列表消失
+    // Skip and warn on unmatched titles so one bad title no longer breaks every list on the page
     for (var i = 0; i < titles.length; i++) {
-        pubs.push(publications.find(r => r.title === titles[i]));
+        var found = publications.find(r => r.title === titles[i]);
+        if (found) {
+            pubs.push(found);
+        } else {
+            console.warn('research.json title not found in publications.json:', titles[i]);
+        }
     }
     container.innerHTML = pubs.map(pub => renderItem(pub, fullNameSwitch)).join('');
 }
