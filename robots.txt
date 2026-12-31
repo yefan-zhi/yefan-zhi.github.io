@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-
-Sitemap: https://yefan-zhi.github.io/sitemap.xml
+Sitemap: https://yefan-zhi.github.io/sitemap-index.xml

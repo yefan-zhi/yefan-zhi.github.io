@@ -1,753 +1,173 @@
-<!DOCTYPE html>
-<html lang="en">
-    
-    <head>
-    <meta charset="utf-8">
-    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport" />
-    <meta name="description" content="research" />
-    <meta name="hexo-theme-A4" content="v1.9.6" />
-    <!-- 在 CSS 加载前尽早设置 <html data-theme>，避免暗色闪白；没点过按钮时跟随系统并实时监听，点过后按 localStorage.darkmode 固定（沿用 darkmode.js 的键名） -->
-    <!-- Set <html data-theme> before CSS loads to avoid a white flash; follow the OS (live) until the button is clicked, then stick to localStorage.darkmode (same key as darkmode.js) -->
-    
-    
-    
-    
-    
-    <meta name="color-scheme" content="light dark">
-    <script>
-        (function () {
-            var root = document.documentElement;
-            var mq = window.matchMedia('(prefers-color-scheme: dark)');
-            var MODES = ['auto', 'light', 'dark'];
-            function getMode() {
-                var m = null;
-                try { m = localStorage.getItem('themeMode'); } catch (e) {}
-                return MODES.indexOf(m) >= 0 ? m : 'auto';
-            }
-            function apply() {
-                var mode = getMode();
-                var dark = mode === 'auto' ? mq.matches : mode === 'dark';
-                root.setAttribute('data-theme', dark ? 'dark' : 'light');
-                root.setAttribute('data-theme-mode', mode);
-                var btn = document.querySelector('.theme-toggle');
-                if (btn) {
-                    var label = { auto: 'Theme: follow system', light: 'Theme: light', dark: 'Theme: dark' }[mode];
-                    btn.setAttribute('title', label);
-                    btn.setAttribute('aria-label', label);
-                }
-            }
-            apply();
-            document.addEventListener('DOMContentLoaded', apply);
-            var onChange = function () { if (getMode() === 'auto') apply(); };
-            if (mq.addEventListener) mq.addEventListener('change', onChange); else if (mq.addListener) mq.addListener(onChange);
-            window.__toggleTheme = function () {
-                var next = MODES[(MODES.indexOf(getMode()) + 1) % MODES.length];
-                try {
-                    if (next === 'auto') localStorage.removeItem('themeMode');
-                    else localStorage.setItem('themeMode', next);
-                } catch (e) {}
-                apply();
-            };
-        })();
-    </script>
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
-    <meta name="google-site-verification" content="7T6FawfJ9K_dKNpMQrmTpp8pwSPSJoOlKiD4Q-uqR1E" />
-    <script src="https://kit.fontawesome.com/6c66cf7fa2.js" crossorigin="anonymous" defer></script>
-    <link rel="alternate icon" type="image/webp" href="/img/LogoCrop.png">
-
-    <!-- Custom CSS by Yefan -->
-    <link rel="stylesheet" href="/css/custom.css">
-
-    <title>Yefan Zhi</title>
-
-    
-        
-<link rel="stylesheet" href="/css/highlight/style1.css">
-
-        
-<link rel="stylesheet" href="/css/reset.css">
-
-        
-<link rel="stylesheet" href="/css/markdown.css">
-
-        
-<link rel="stylesheet" href="/css/fonts.css">
- 
-         <!--注意：首页既不是post也不是page-->
-        
-        
-        
-<link rel="stylesheet" href="/css/ui.css">
- 
-        
-<link rel="stylesheet" href="/css/style.css">
-
-
-        
-            <!--返回顶部css-->
-            
-<link rel="stylesheet" href="/css/returnToTop.css">
-
-            
-<link rel="stylesheet" href="/css/unicons.css">
-
-        
-        
-    
-
-    
-    
-   
-<link rel="stylesheet" href="/css/lightgallery-bundle.min.css">
-
-
-<meta name="generator" content="Hexo 7.3.0"></head>
-    
-    
-        <style>
-            .index-main{
-                max-width:  1200px;
-            }
-        </style>
-
-    
-    
-
-
-
-    
-        <style>
-            .paper-main{
-                max-width:  1200px;
-            }
-        </style>
-
-    
-    
-
-    
-
-
-
-
-
-    <style>
-        
-        :root, html[data-theme="light"] {
-            --c-font: #000000;
-            --c-background: #e4e4e4;
-            --c-indexBackGround: #ffffff;
-            --c-postBackGround: #ffffff;
-            --c-codeBackGround: black;
-            --c-codeFont: white;
-            --c-linkBeforeClick: black;
-            --c-linkAfterClick: black;
-            --c-accent: #D0121B;
-            --c-blue: #4f7dde;
-            --c-muted: #9c9caf;
-            --c-hover: #04077e;
-            --c-text2: #666666;
-            --c-text3: #aaaaaa;
-            --c-surface: #ffffff;
-            --c-surfaceAlt: #fafafa;
-            --c-surfaceHover: #eeeeee;
-            --c-border: #eeeeee;
-            --c-line1: #cccccc;
-            --c-line2: #dddddd;
-            --c-shadow: #616161;
-            --c-shadowLight: #ffffff;
-            --c-toggleBg: #b3b3b3;
-            /* 兼容 style.css / markdown.css 原有变量 / map the original variables of style.css / markdown.css */
-            --font-color-0: var(--c-hover);
-            --font-color-1: var(--c-font);
-            --font-color-2: var(--c-text2);
-            --font-color-3: var(--c-text3);
-            --bg-color-1: var(--c-surfaceHover);
-            --line-1: var(--c-line1);
-            --line-2: var(--c-line2);
-            color-scheme: light;
-        }
-        
-        html[data-theme="dark"] {
-            --c-font: #d6d6d6;
-            --c-background: #1c1c1e;
-            --c-indexBackGround: #2a2a2d;
-            --c-postBackGround: #2a2a2d;
-            --c-codeBackGround: #141416;
-            --c-codeFont: #e6e6e6;
-            --c-linkBeforeClick: #d6d6d6;
-            --c-linkAfterClick: #d6d6d6;
-            --c-accent: #ef5b5b;
-            --c-blue: #7ea3f0;
-            --c-muted: #8e8ea0;
-            --c-hover: #ff8a80;
-            --c-text2: #a8a8a8;
-            --c-text3: #808080;
-            --c-surface: #2a2a2d;
-            --c-surfaceAlt: #313135;
-            --c-surfaceHover: #3a3a3e;
-            --c-border: #3a3a3e;
-            --c-line1: #48484c;
-            --c-line2: #3f3f43;
-            --c-shadow: #0e0e10;
-            --c-shadowLight: #26262a;
-            --c-toggleBg: #4d4d4d;
-            /* 兼容 style.css / markdown.css 原有变量 / map the original variables of style.css / markdown.css */
-            --font-color-0: var(--c-hover);
-            --font-color-1: var(--c-font);
-            --font-color-2: var(--c-text2);
-            --font-color-3: var(--c-text3);
-            --bg-color-1: var(--c-surfaceHover);
-            --line-1: var(--c-line1);
-            --line-2: var(--c-line2);
-            color-scheme: dark;
-        }
-        
-
-        :root {
-            --waline-theme-color: var(--c-font);
-            --waline-color: var(--c-font);
-            --waline-border-color: var(--c-font);
-            --waline-white: var(--c-font);
-            --waline-bgcolor-light: var(--c-postBackGround);
-        }
-        body {
-            color: var(--c-font);
-            background: var(--c-background);
-        }
-        .post-md code {
-            background: var(--c-codeBackGround);
-            color: var(--c-codeFont);
-        }
-        .post-md pre, .post-md .highlight {
-            background: var(--c-codeBackGround);
-            color: var(--c-codeFont);
-        }
-        pre .string, pre .value, pre .inheritance, pre .header, pre .ruby .symbol, pre .xml .cdata {
-            color: var(--c-font);
-        }
-        pre .number, pre .preprocessor, pre .built_in, pre .literal, pre .params, pre .constant {
-            color: var(--c-font);
-        }
-        .year-font-color {
-            color: var(--c-font) !important;
-        }
-        .wl-card span.wl-nick {
-            color: var(--c-font);
-        }
-        .wl-card .wl-badge {
-            border: 1px solid var(--c-font);
-            color: var(--c-font);
-        }
-        .wl-btn {
-            border: 1px solid var(--c-font);
-            color: var(--c-font);
-        }
-        .wl-btn.primary {
-            color: var(--c-postBackGround);
-        }
-        .wl-header label {
-            color: var(--c-font);
-        }
-        a {
-            color: var(--c-linkBeforeClick);
-        }
-        .post-md a {
-            color: var(--c-linkBeforeClick);
-        }
-        .nav li a {
-            color: var(--c-linkBeforeClick);
-        }
-        .archive-main a:link {
-            color: var(--c-linkBeforeClick);
-        }
-        .archive-main a:visited {
-            color: var(--c-linkAfterClick);
-        }
-        .archive li span {
-            color: var(--c-font);
-        }
-        .post-main-title {
-            color: var(--c-font);
-        }
-        .post-md h1,
-        .post-md h2,
-        .post-md h3,
-        .post-md h4,
-        .post-md h5,
-        .post-md h6 {
-            color: var(--c-font);
-        }
-        [data-waline] p {
-            color: var(--c-font);
-        }
-        [data-waline] a {
-            color: var(--c-font);
-        }
-        .wl-sort li.active {
-            color: var(--c-font);
-        }
-        .wl-card .wl-meta>span {
-            background: var(--c-postBackGround);
-        }
-        .paper {
-            background: var(--c-background);
-        }
-        .index-main {
-            background: var(--c-indexBackGround);
-        }
-        .paper-main {
-            background: var(--c-postBackGround);
-        }
-        .wl-panel {
-            background: var(--c-postBackGround);
-        }
-        .archive li:nth-child(odd) {
-            background: var(--c-postBackGround);
-        }
-        .archive li:nth-child(even) {
-            background: var(--c-postBackGround);
-        }
-        .post-md table tr:nth-child(odd) td {
-            background: var(--c-postBackGround);
-        }
-        .post-md table tr:nth-child(even) td {
-            background: var(--c-postBackGround);
-        }
-        .progress-wrap::after {
-            color: var(--c-font); /* 箭头的颜色 */
-        }
-        .progress-wrap svg.progress-circle path {
-            stroke: var(--c-font); /* 边框的颜色 */
-        }
-        .progress-wrap::before {
-            background-image: linear-gradient(298deg, var(--c-linkBeforeClick), var(--c-linkBeforeClick)); /* 鼠标滑过的箭头颜色 */
-        }
-        .return-to-last-progress-wrap::after {
-            color: var(--c-font); /* 箭头的颜色 */
-        }
-        .return-to-last-progress-wrap svg.progress-circle path {
-            stroke: var(--c-font); /* 边框的颜色 */
-        }
-        .return-to-last-progress-wrap::before {
-            background-image: linear-gradient(298deg, var(--c-linkBeforeClick), var(--c-linkBeforeClick)); /* 鼠标滑过的箭头颜色 */
-        }
-        .left-toc-container::-webkit-scrollbar-thumb {
-            background-color: var(--c-font); /* 设置滚动条拖动块的颜色 */
-        }
-        .bs-docs-sidebar .nav>.active>a,
-        .bs-docs-sidebar .nav>li>a:hover,
-        .bs-docs-sidebar .nav>li>a:focus {
-            color: var(--c-linkBeforeClick);
-            border-left-color: var(--c-linkBeforeClick);
-        }
-        .bs-docs-sidebar .nav>li>a {
-            color: var(--c-font);
-        }
-    </style>
-
-
-    
-    
-    <body>
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        <button class="theme-toggle" type="button" aria-label="Theme: follow system" title="Theme: follow system" onclick="window.__toggleTheme && window.__toggleTheme()"></button>
-        
-        
-        <div class="paper">
-            
-            
-            
-            
-                <div class="shadow-drop-2-bottom paper-main">
-                    
-
-
-<div class="header">
-    <a class="index-logo" href="/">Yefan Zhi</a>
-    <div style="margin-bottom: 20px;"> 
-
-        
-            
-                <span style="font-weight: 600; font-style: italic; margin-right: 1em;"><a style="color: #4e7dde;"  href="/">Home</a></span>
-            
-        
-            
-                <span style="font-weight: 600; font-style: italic; margin-right: 1em;">Research</span>
-            
-        
-            
-                <span style="font-weight: 600; font-style: italic; margin-right: 1em;"><a style="color: #4e7dde;"  href="/projects/">Projects+Software</a></span>
-            
-        
-            
-                <span style="font-weight: 600; font-style: italic; margin-right: 1em;"><a style="color: #4e7dde;"  href="/teaching/">Teaching</a></span>
-            
-        
-            
-                <span style="font-weight: 600; font-style: italic; margin-right: 1em;"><a style="color: #4e7dde;"  href="/publications/">Publications</a></span>
-            
-        
-            
-                <span style="font-weight: 600; font-style: italic; margin-right: 1em;"><a style="color: #4e7dde;"  target="_blank" rel="noopener" href="https://upenn.box.com/s/lw91ljsts6m8g4ujfnx9nznilse15w39">Download CV</a></span>
-            
-        
-    </div>
-</div> 
-        
-                    
-                    
-
-                    
-                    
-                    
-                    <!--说明是文章post页面-->
-                    
-                        <div class="post-main">
-    
-
-    
-
-    
-
-    <div class="post-md">
-        
-        <div class=".article-gallery"><script src="/js/publicationDataBase.js"></script>
-
-<h1 id="research-interests">Research Interests</h1>
-
-<!-- My research centers on the *design automation for architectural 3D printing*. Adopting an interdisciplinary approach that bridges design-for-manufacturing, structural design and engineering, and material science, it enables the efficient construction of multifunctional architectural systems. -->
-
-<!-- Adopting an interdisciplinary approach that bridges design-for-manufacturing, structural design and engineering, and material science, it enables the efficient construction of multifunctional architectural systems. -->
-
-<p>My research applies <em>computational methods</em> to develop <em>accessible paradigms</em> for <em>the design and fabrication of efficient, functional structures</em>.</p>
-<!-- My research interests are outlined in the following diagram. The four components form a road map that guides my collaborators and me in integrating design-for-manufacturing strategies and computational form-finding methods to realize advanced structural systems. -->
-
-<div style="position: relative; max-width: 800px; margin: 0 auto; padding-top: 24px">
-  <a href="/research/research-interests.jpg" title="Research Interests" class="gallery-item" style="box-shadow: none;"> <img src="/research/research-interests.jpg" style="width: 100%; display: block;" alt="Research Interests" /></a>
-  <a href="#toolpath-design-and-optimization"
-     style="position: absolute; top: 0; left: 0; width: 53.2%; height: 44.7%; z-index: 2; display: block;"></a>
-  <a href="#structural-systems-by-3d-concrete"
-     style="position: absolute; top: 0; left: 66.4%; width: 33.6%; height: 44.7%; z-index: 2; display: block;"></a>
-  <a href="#polyhedral-graphic-statics"
-     style="position: absolute; top: 55.3%; left: 0; width: 53.2%; height: 44.7%; z-index: 2; display: block;"></a>
-  <a href="#modeling-and-toolpath-design-for"
-     style="position: absolute; top: 55.3%; left: 66.4%; width: 33.6%; height: 44.7%; z-index: 2; display: block;"></a>
-</div>
-
-<h2 id="toolpath-design-and-optimization" style="!important; padding-top: 36px;">Automated Toolpath Design and Optimization for 3D Concrete Printing</h2>
-
-<!-- 3D-printed concrete structural components are known for reduced material use, enhanced construction efficiency, and design freedom. Faced with limitations in material properties and extrusion systems, we establish an integrated approach to designing and optimizing the toolpath for a given geometry while maximizing the advantages of 3D concrete printing. We provide methods of *predicting and optimizing buildability* in terms of local and global overhang, enhancing the *dimensional accuracy and surface quality*, and generating *as-continuous-as-possible toolpaths with minimal stop-starts*. By introducing *surface-toolpath twins* interconvertible through efficient slicing and surface reconstruction algorithms, we build a *bidirectional design-to-production process* to combine expertise in form-finding and fabrication-oriented design. We also propose using *scaled fabrication models* 3D-printed the same way as in actual construction to assist design iterations and communication. -->
-
-
-<!-- Structural components produced through 3D concrete printing (3DCP) are known for reduced material use, enhanced construction efficiency, and design freedom. Faced with limitations in material properties and extrusion systems, I have established *an integrated and automated approach* across scales for _designing and optimizing the toolpath for a given geometry_ while maximizing the advantages of 3DCP<sup><a href="#AutomatedToolpathDesignof3D">1</a></sup>. I provide methods of *predicting and optimizing buildability*<sup><a href="#Surface-ToolpathTwinsofShellComponents">2</a>,<a href="#ToolpathOverhangOptimizationforthe">3</a></sup> in terms of local and global overhangs, enhancing the *dimensional accuracy and surface quality*<sup><a href="#Surface-ToolpathTwinsofShellComponents">2</a></sup>, and generating *as-continuous-as-possible toolpaths*<sup><a href="#AutomatedToolpathDesignof3D">1</a></sup> with minimal stop-starts for porous designs. By introducing *surface-toolpath twins* interconvertible through efficient slicing and surface reconstruction algorithms, I have built a *bidirectional design-to-production process*<sup><a href="#Surface-ToolpathTwinsofShellComponents">2</a></sup> that combines expertise in form-finding and fabrication-oriented design. Finally, *scaled fabrication models*<sup><a href="#Designing3D-PrintedConcreteStructureswith">4</a></sup>, 3D-printed in the same way as in actual construction, verify printing schemes and foster low-cost design iterations and communication. -->
-
-<!-- 论文已更名为 "Support-Free Planar Shell Printing of Arbitrary Shapes"，更新引用锚点 / Paper was retitled; update citation anchor to match the new title -->
-<p>Structural components produced through 3D concrete printing (3DCP) are known for reduced material use, enhanced construction efficiency, and design freedom. Faced with limitations in material properties and extrusion systems, I have established <em>an integrated and automated approach</em> across scales for <em>designing and optimizing the toolpath for a given geometry</em> while maximizing the advantages of 3DCP<sup><a href="#AutomatedToolpathDesignof3D">1</a></sup>. I provide methods of <em>predicting and optimizing buildability</em><sup><a href="#Surface-ToolpathTwinsofShellComponents">2</a>,<a href="#Support-FreePlanarShellPrintingof">3</a></sup> in terms of local and global overhangs, enhancing the <em>dimensional accuracy and surface quality</em><sup><a href="#Surface-ToolpathTwinsofShellComponents">2</a></sup>, and generating <em>as-continuous-as-possible toolpaths</em><sup><a href="#AutomatedToolpathDesignof3D">1</a></sup> with minimal stop-starts for porous designs. By introducing <em>surface-toolpath twins</em> interconvertible through efficient slicing and surface reconstruction algorithms, I have built a <em>bidirectional design-to-production process</em><sup><a href="#Surface-ToolpathTwinsofShellComponents">2</a></sup> that combines expertise in form-finding and fabrication-oriented design. Finally, <em>scaled fabrication models</em><sup><a href="#Designing3D-PrintedConcreteStructureswith">4</a></sup>, 3D-printed in the same way as in actual construction, verify printing schemes and foster low-cost design iterations and communication.</p>
-<p>Selected Publications <span class="c1" style="font-size: 1rem;line-height: 1.2;font-weight: 400;">&#x2F; <span class="toolpathDesignAndOptimizationFor name-tab active" onclick="showResearchName(event, 'toolpathDesignAndOptimizationFor')">[Short Names]</span> <span class="toolpathDesignAndOptimizationFor name-tab" id="toolpathDesignAndOptimizationFor-full-name" onclick="showResearchName(event, 'toolpathDesignAndOptimizationFor')">[Full Names]</span></span></p>
-<div id="toolpathDesignAndOptimizationFor"></div>
-
-
-<h2 id="structural-systems-by-3d-concrete" style="!important; padding-top: 36px;">Structural Systems by 3D Concrete Printing</h2>
-
-<!-- funicular geometry -->
-<!-- efficien -->
-<!-- porous -->
-
-<!-- The use of 3D concrete printing allowed for the effective realization of innovative structural systems that integrate efficient funicular geometries with tailored functionality. By connecting form-finding results with toolpath design and optimization methods, we have designed and fabricated *post-tensioned concrete beam and floor structures* at multiple scales, achieving *minimal mass* and *maximized surface area*. The prototypes exhibit high geometric fidelity and load-bearing capacity. -->
-
-<p>3DCP allowed for the effective realization of innovative, <em>modular</em> structural systems that integrate <em>efficient funicular geometries</em> with <em>tailored functionality</em>. The <em>geometrically complex</em> components that would otherwise require sophisticated formwork and intensive labor can be directly printed with minimal material use and high fidelity using my method<sup><a href="#ToolpathOptimizationofComplex 3D">1</a></sup>. By connecting form-finding results with toolpath design and optimization methods and <em>precisely embedding reinforcement conduits</em>, my collaborators and I have designed and fabricated <em>post-tensioned concrete beams</em><sup><a href="#Design-to-FabricationWorkflowfor3DConcrete">2</a>,<a href="#Diamanti3D-Printed,Post-TensionedConcreteCanopy">3</a></sup>  at multiple scales. Through nonplanar printing and dimensional-accuracy control methods, we extend this approach to build <em>two-way post-tensioned modular floors</em><sup><a href="#ToolpathOptimizationforaPost-Tensioned">4</a>,<a href="#3D-PrintedDual-BandedPost-TensionedFunicularConcrete">5</a></sup>. With <em>minimal mass and maximized surface area</em>, these efficient structures can be printed using carbon-absorbing concrete to <em>reduce carbon footprint and save operational energy</em> for thermal comfort throughout their life cycles.</p>
-<p>Selected Publications <span class="c1" style="font-size: 1rem;line-height: 1.2;font-weight: 400;">&#x2F; <span class="structuralSystemsBy3dConcrete name-tab active" onclick="showResearchName(event, 'structuralSystemsBy3dConcrete')">[Short Names]</span> <span class="structuralSystemsBy3dConcrete name-tab" id="structuralSystemsBy3dConcrete-full-name" onclick="showResearchName(event, 'structuralSystemsBy3dConcrete')">[Full Names]</span></span></p>
-<div id="structuralSystemsBy3dConcrete"></div>
-
-
-<h2 id="polyhedral-graphic-statics" style="!important; padding-top: 36px;">Accessible and Buildable Form-Finding by Polyhedral Graphic Statics</h2>
-
-<!-- tension-compression combined -->
-<!-- data structures for -->
-<!-- materialization strategies of the found forms -->
-
-<!-- The form-finding method of polyhedral graphic statics (PGS) uses reciprocal force and form diagrams to design funicular structures. My research investigates strategies for *embedding implicit constraints in PGS*, methods of *fabrication-oriented optimization* through PGS, and *functional systems designed by PGS*. In addition, I am interested in the data structures and graph algorithms that make PGS accessible for general users. -->
-<p>The <em>form-finding</em> method of <em>polyhedral graphic statics</em> (PGS)<sup><a href="#BroaderApplicationsofPolyhedralGraphical">1</a></sup> uses reciprocal force and form diagrams to design efficient funicular structures that bear axial forces. My research investigates strategies for embedding <em>implicit constraints</em>, such as <em>symmetry</em><sup><a href="#PointGroupSymmetryofPolyhedral">2</a></sup>, to make PGS form-finding more <em>intuitive</em> and thus <em>accessible</em> to general users. I also develop algorithms to assist the establishment of complex PGS graph data structures that <em>combine tension and compression</em><sup><a href="#MergedForceDiagramsforExpanded">3</a></sup>, making the design of such structures more direct. I am currently working on the <em>fabrication-oriented optimization</em> of PGS, connecting it to both low- and high-tech construction methods and expanding its application in practice.</p>
-<!-- across various fabrication platforms and material systems.  -->
-<!-- In addition, I am particularly interested in the data structures and graph algorithms for *modeling tension-compression combined forms* in PGS. -->
-<!-- *modeling tension-compression combined forms* in PGS. -->
-
-<p>Selected Publications <span class="c1" style="font-size: 1rem;line-height: 1.2;font-weight: 400;">&#x2F; <span class="polyhedralGraphicStatics name-tab active" onclick="showResearchName(event, 'polyhedralGraphicStatics')">[Short Names]</span> <span class="polyhedralGraphicStatics name-tab" id="polyhedralGraphicStatics-full-name" onclick="showResearchName(event, 'polyhedralGraphicStatics')">[Full Names]</span></span></p>
-<div id="polyhedralGraphicStatics"></div>
-
-
-<h2 id="modeling-and-toolpath-design-for" style="!important; padding-top: 36px;">Modeling and Toolpath Design for Multi-Material Extrusion</h2>
-
-<!-- Multi-material extrusion allows complex forms to have locally tailored materials. We propose *modeling methods* that embed material information in a 3D-printable object referring to sources such as force distribution (e.g. the result of PGS) and local functionalities (e.g. variable insulation or stiffness). Leveraging *an integrated gradient multi-material extrusion system* and *toolpath design methods*, we produce multi-material obejcts with high fidelity and minimal waste, contributing to the efficient fabrication of multi-mateiral light-weight, functional structures. -->
-
-<p><em>Multi-material extrusion with gradient composition and transition</em> allows complex forms to have <em>locally tailored materials</em> without compromising structural integrity. I have created <em>modeling methods</em> that encode <em>gradient material information</em> in 3D-printable objects, and developed <em>toolpath planning algorithms</em> for gradient multi-material extrusion that <em>maximize material fidelity and minimize waste</em><sup><a href="#As-Continuous-As-PossibleMulti-MaterialExtrusionwithGradient">1</a></sup>. With collaborators in hardware and material development<sup><a href="#PrototypingHigh-FidelityMultifunctionalObjectsUsing">2</a></sup>, we have designed and fabricated multi-material objects that are <em>structurally efficient</em><sup><a href="#ContinuousMulti-Filament3DPrintingfor">3</a></sup> and carry local functionalities such as <em>variable insulation</em><sup><a href="#FunctionallyGradedArchitecturalMaterialsIntegrated">4</a></sup> and <em>variable stiffness</em><sup><a href="#EmbodiedMaterialGradientsReframing3D-Printed">5</a></sup>. By introducing active material, the method also realizes <em>large-scale 4D printing</em><sup><a href="#3D-PrintedMulti-MaterialDeployableStructuresProgrammable">6</a></sup> where the printed objects can self-fold&#x2F;morph over time.</p>
-<p>Selected Publications <span class="c1" style="font-size: 1rem;line-height: 1.2;font-weight: 400;">&#x2F; <span class="modelingAndToolpathDesignFor name-tab active" onclick="showResearchName(event, 'modelingAndToolpathDesignFor')">[Short Names]</span> <span class="modelingAndToolpathDesignFor name-tab" id="modelingAndToolpathDesignFor-full-name" onclick="showResearchName(event, 'modelingAndToolpathDesignFor')">[Full Names]</span></span></p>
-<div id="modelingAndToolpathDesignFor"></div>
-
-
-<!-- <div style="padding-top:12px;"></div> -->
-
-
-<script>
-   function getHashTarget(hash) {
-      if (!hash) return null;
-      const id = decodeURIComponent(hash.replace(/^#/, ""));
-      if (!id) return null;
-      let el = document.getElementById(id);
-      if (!el && window.CSS && typeof CSS.escape === "function") {
-         el = document.querySelector(`#${CSS.escape(id)}`);
-      }
-      return el;
-   }
-
-   function ensureFlashStyle() {
-      if (document.getElementById("anchor-flash-style")) return;
-      const style = document.createElement("style");
-      style.id = "anchor-flash-style";
-      style.textContent = `
-@keyframes anchorFlashYellow {
-   0%, 100% { background-color: transparent; }
-   20%, 80% { background-color: rgba(255, 235, 59, 0.55); }
-}
-.anchor-flash-yellow {
-   animation: anchorFlashYellow 1.1s ease-in-out 1;
-}`;
-      document.head.appendChild(style);
-   }
-
-   function getScrollOffset() {
-      return 0;
-   }
-
-   function scrollToElementPrecisely(el, smooth = true) {
-      if (!el) return;
-      const top = window.pageYOffset + el.getBoundingClientRect().top - getScrollOffset();
-      window.scrollTo({ top: Math.max(0, top), behavior: smooth ? "smooth" : "auto" });
-   }
-
-   function waitForImagesWithin(el) {
-      if (!el) return Promise.resolve();
-      const images = Array.from(el.querySelectorAll("img"));
-      const pending = images.filter(img => !img.complete);
-      if (pending.length === 0) return Promise.resolve();
-
-      return Promise.all(
-         pending.map(
-            img =>
-               new Promise(resolve => {
-                  img.addEventListener("load", resolve, { once: true });
-                  img.addEventListener("error", resolve, { once: true });
-               }),
-         ),
-      );
-   }
-
-   function flashTarget(el) {
-      if (!el) return;
-      ensureFlashStyle();
-      el.classList.remove("anchor-flash-yellow");
-      void el.offsetWidth;
-      el.classList.add("anchor-flash-yellow");
-   }
-
-   async function scrollToHashWhenReady(hash, { tries = 200, interval = 50 } = {}) {
-      if (!hash) return false;
-      for (let i = 0; i < tries; i++) {
-         const el = getHashTarget(hash);
-         if (el) {
-            scrollToElementPrecisely(el, true);
-            await waitForImagesWithin(el);
-            await new Promise(r => setTimeout(r, 120));
-            scrollToElementPrecisely(el, false);
-            flashTarget(el);
-            return true;
-         }
-         await new Promise(r => setTimeout(r, interval));
-      }
-      return false;
-   }
-
-   async function initResearchPage() {
-      await refreshSelected("toolpathDesignAndOptimizationFor");
-      await refreshSelected("structuralSystemsBy3dConcrete");
-      await refreshSelected("polyhedralGraphicStatics");
-      await refreshSelected("modelingAndToolpathDesignFor");
-      await new Promise(r => requestAnimationFrame(r));
-      await scrollToHashWhenReady(location.hash);
-   }
-
-   if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", initResearchPage);
-   } else {
-      initResearchPage();
-   }
-
-   window.addEventListener("hashchange", () => {
-      scrollToHashWhenReady(location.hash);
-   });
-
-   document.addEventListener("click", event => {
-      const link = event.target.closest('a[href^="#"]');
-      if (!link) return;
-
-      const hash = link.getAttribute("href");
-      if (!hash || hash === "#") return;
-
-      event.preventDefault();
-      if (location.hash !== hash) {
-         history.pushState(null, "", hash);
-      }
-      scrollToHashWhenReady(hash);
-   });
-</script></div>
-    </div>
-
-    <div class="post-meta">
-        <i>
-        
-        </i>
-    </div>
-    <br>
-    
-    
-        
-            
-    
-            <div class="post-footer-pre-next">
-                
-
-                
-            </div>
-    
-        
-    
-
-    
-        
-
-     
-</div>
-
-
-
-                                      
-                    
-                    
-                    <div class="footer">
-    
-        <span> 
-             
-
-            
-                
-
-            
-        </span>
-       
-    
-</div>
-
-
-
-<!--这是指一条线往下的内容-->
-
-
-
-    
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.0/jquery.min.js"></script>
-
-    <!--目录-->
-    
-
-    
-<script src="/js/randomHeaderContent.js"></script>
-
-    <!--回到顶部按钮-->
-    
-        
-<script src="/js/returnToTop.js"></script>
-
-    
-
-    
-        
-<script src="/js/returnToLastPage.js"></script>
-
-    
-
-
-
-
-
-<script src="/js/lightgallery/lightgallery.umd.min.js"></script>
-
-
-
-<script src="/js/lightgallery/plugins/lg-thumbnail.umd.min.js"></script>
-
-
-
-<script src="/js/lightgallery/plugins/lg-fullscreen.umd.min.js"></script>
-
-
-<script src="/js/lightgallery/plugins/lg-autoplay.umd.min.js"></script>
-
-
-<script src="/js/lightgallery/plugins/lg-zoom.umd.min.js"></script>
-
-
-<script src="/js/lightgallery/plugins/lg-rotate.umd.min.js"></script>
-
-
-<script src="/js/lightgallery/plugins/lg-paper.umd.min.js"></script>
-
-
-
-
-<script type="text/javascript">
-     
-    if (typeof lightGallery !== "undefined") {
-        var options1 = {
-            selector: '.gallery-item',
-            plugins: [lgThumbnail, lgFullscreen, lgAutoplay, lgZoom, lgRotate, lgPager], // 启用插件
-            thumbnail: true,          // 显示缩略图
-            zoom: true,               // 启用缩放功
-            rotate: true,             // 启用旋转功能能
-            autoplay: true,        // 启用自动播放功能
-            fullScreen: true,      // 启用全屏功能
-            pager: false, //页码,
-            zoomFromOrigin: true,   // 从原始位置缩放
-            actualSize: true,       // 启用查看实际大小的功能
-            enableZoomAfter: 300,    // 延迟缩放，确保图片加载完成后可缩放
-        };
-        lightGallery(document.getElementsByClassName('.article-gallery')[0], options1); // 修复选择器
-    }
-    
-</script>
-
-                </div>
-            
-            
-                <!-- 回到顶部的按钮-->  
-                <div class="progress-wrap shadow-drop-2-bottom">
-                    <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
-                        <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98"/>
-                    </svg>
-                </div>
-            
-            
-    </body>
-</html>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Research | Yefan Zhi</title><meta name="description" content="Yefan Zhi, Ph.D. Candidate in Architecture at the University of Pennsylvania. Toolpath design for 3D concrete printing, structural form-finding, and multi-material extrusion."><link rel="canonical" href="https://yefan-zhi.github.io/research/"><link rel="alternate" hreflang="en" href="https://yefan-zhi.github.io/research/"><link rel="alternate" hreflang="zh-CN" href="https://yefan-zhi.github.io/zh/research/"><link rel="alternate" hreflang="x-default" href="https://yefan-zhi.github.io/research/"><meta property="og:title" content="Research | Yefan Zhi"><meta property="og:description" content="Yefan Zhi, Ph.D. Candidate in Architecture at the University of Pennsylvania. Toolpath design for 3D concrete printing, structural form-finding, and multi-material extrusion."><meta property="og:image" content="https://yefan-zhi.github.io/_astro/research-interests.BI4D5zij_fNvgf.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="preload" href="/_astro/crimson-text-latin-400-normal.BEV-s4sr.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/_astro/crimson-text-latin-600-normal.BEdQtDdW.woff2" as="font" type="font/woff2" crossorigin><link rel="icon" href="/favicon.png"><script>
+      // Apply the saved theme before the first paint.
+      // 在首次绘制前应用已保存的配色。
+      try { const v = localStorage.getItem('theme'); if (v === 'light' || v === 'dark') document.documentElement.dataset.theme = v; } catch {}
+    </script><link rel="stylesheet" href="/_astro/Base.BiRLa2nA.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="wrap"><a class="brand" href="/"><img src="/favicon.png" alt="" width="40" height="40">Yefan Zhi</a><nav aria-label="Main"><a href="/" data-label="Home">Home</a><a href="/research/" data-label="Research" aria-current="page">Research</a><a href="/projects/" data-label="Projects">Projects</a><a href="/publications/" data-label="Publications">Publications</a><a href="/teaching/" data-label="Teaching">Teaching</a><a href="/navigator/" data-label="Navigator">Navigator</a><a href="https://upenn.box.com/s/lw91ljsts6m8g4ujfnx9nznilse15w39">Download CV</a></nav><a class="lang" href="/zh/research/" lang="zh-CN" hreflang="zh-CN">中文</a></div></header><main id="main" class="wrap"><h1>Research Interests</h1><p class="lead phrases">My research applies <em>computational methods</em> to develop <em>accessible paradigms</em> for <em>the design and fabrication of efficient, functional structures</em>.</p><p>See how these research interests drive my projects and papers in the <a href="/navigator/#connections">Navigator</a>.</p><div class="diagram-scroll side-scroll"><div class="diagram" role="group" aria-label="Diagram of research interests: toolpath design, structural systems, graphic statics, and multi-material extrusion"><div class="box toolpath"><a class="area" href="#toolpath-design-and-optimization"><span class="frame"><span class="part"><img src="/_astro/surface.BwHDEBj6_Z2uhFBf.webp" alt loading="eager" decoding="async" width="460" height="440">Shell Surface</span><svg class="loop" viewBox="0 0 110 60" aria-hidden="true"><path d="M5 20Q55 -6 103 18M105 40Q55 66 7 42"></path><path class="head" d="M108 21l-10 0 5-8zM2 39l10 0-5 8z"></path><path transform="translate(46 21) scale(0.75)" d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg><span class="part"><img src="/_astro/toolpath.DzWyEdUO_14uJe.webp" alt loading="eager" decoding="async" width="458" height="440">Toolpath</span></span><span class="title">Automated Toolpath Design and Optimization for 3D Concrete Printing</span></a><p class="to">Fabrication Automation → Structural Systems by 3D Concrete Printing</p></div><div class="box structures"><a class="area" href="#structural-systems-by-3d-concrete"><span class="frame photo"><img src="/_astro/structures.pikAsF35_sYn7P.webp" srcset="/_astro/structures.pikAsF35_Z2cMeye.webp 420w, /_astro/structures.pikAsF35_1xDLw4.webp 640w, /_astro/structures.pikAsF35_Z38FzO.webp 840w" alt sizes="(min-width: 861px) 276px, 202px" loading="eager" decoding="async" width="1600" height="900"></span><span class="title">Structural Systems by 3D Concrete Printing</span></a><p class="to">Geometry Info → Modeling and Toolpath Design for Multi-Material Extrusion</p></div><div class="box graphic-statics"><a class="area" href="#polyhedral-graphic-statics"><span class="frame"><span class="part"><img src="/_astro/force.CIU0213B_ZmWTa.webp" alt loading="eager" decoding="async" width="287" height="440">Force</span><svg class="loop" viewBox="0 0 110 60" aria-hidden="true"><path d="M5 20Q55 -6 103 18M105 40Q55 66 7 42"></path><path class="head" d="M108 21l-10 0 5-8zM2 39l10 0-5 8z"></path><path transform="translate(46 21) scale(0.75)" d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg><span class="part"><img src="/_astro/form.B24R_oss_2kw8O2.webp" alt loading="eager" decoding="async" width="865" height="440">Form</span></span><span class="title">Accessible and Buildable Form-Finding by Polyhedral Graphic Statics</span></a><p class="to">Design Automation → Structural Systems by 3D Concrete Printing</p><p class="to">Force Info → Modeling and Toolpath Design for Multi-Material Extrusion</p></div><div class="box multi-material"><a class="area" href="#modeling-and-toolpath-design-for"><span class="frame photo"><img src="/_astro/multi-material.CEOtTCmZ_Z1HXfUF.webp" srcset="/_astro/multi-material.CEOtTCmZ_Z2hIGfb.webp 420w, /_astro/multi-material.CEOtTCmZ_ZYC7NQ.webp 640w, /_astro/multi-material.CEOtTCmZ_Z2gwhqr.webp 840w" alt sizes="(min-width: 861px) 276px, 202px" loading="eager" decoding="async" width="1600" height="1201"></span><span class="title">Modeling and Toolpath Design for Multi-Material Extrusion</span></a></div><svg class="arrows" viewBox="0 0 1100 625" aria-hidden="true"><marker id="arrow-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 1L10 5L0 9z"></path></marker><path d="M592 112H723" marker-end="url(#arrow-head)"></path><path d="M915 270V318" marker-end="url(#arrow-head)"></path><path d="M592 428L724 128" marker-end="url(#arrow-head)"></path><path d="M592 445H723" marker-end="url(#arrow-head)"></path></svg><svg class="arrows narrow" viewBox="0 0 282 420" aria-hidden="true"><path d="M4 61H75" marker-end="url(#arrow-head)"></path><path d="M180 174V223" marker-end="url(#arrow-head)"></path><path d="M4 286L74 80" marker-end="url(#arrow-head)"></path><path d="M4 300H75" marker-end="url(#arrow-head)"></path></svg><span class="label toolpath-structures" aria-hidden="true">Fabrication Automation</span><span class="label structures-multi-material" aria-hidden="true">Geometry Info</span><span class="label graphic-statics-structures" aria-hidden="true">Design Automation</span><span class="label graphic-statics-multi-material" aria-hidden="true">Force Info</span></div></div><input class="scroll-slider" type="range" min="0" max="100" value="0" step="any" aria-label="Diagram of research interests: toolpath design, structural systems, graphic statics, and multi-material extrusion" hidden><script type="module">document.querySelectorAll(`.scroll-slider`).forEach(e=>{let t=e.previousElementSibling,n=t.matches(`.side-scroll`)?t:t.querySelector(`.side-scroll`),r=()=>n.scrollWidth-n.clientWidth,i=()=>{e.hidden=r()<2,e.hidden||(e.value=String(n.scrollLeft/r()*100))};e.addEventListener(`input`,()=>{n.scrollLeft=Number(e.value)/100*r()}),n.addEventListener(`scroll`,i,{passive:!0});let a=new ResizeObserver(i);[n,...n.children].forEach(e=>a.observe(e))});</script><section id="toolpath-design-and-optimization"><h2>Automated Toolpath Design and Optimization for 3D Concrete Printing</h2><div class="prose"><p>Structural components produced through 3D concrete printing (3DCP) are known for reduced material use, enhanced construction efficiency, and design freedom. Faced with limitations in material properties and extrusion systems, I have established <em><a href="/projects/automated-toolpath/">an integrated and automated approach</a></em> across scales for <em>designing and optimizing the toolpath for a given geometry</em> while maximizing the advantages of 3DCP⁠<sup><a href="#Zhi-2025-Continuous-Path">1</a></sup>. I provide methods of <em><a href="/projects/overhang-optimization/">predicting and optimizing buildability</a></em>⁠<sup><a href="#Zhi-2025-Overhang-2">2</a>, <a href="#Zhi-2026-Overhang">3</a></sup> in terms of local and global overhangs, enhancing the <em>dimensional accuracy and surface quality</em>⁠<sup><a href="#Zhi-2025-Overhang-2">2</a></sup>, and generating <em>as-continuous-as-possible toolpaths</em>⁠<sup><a href="#Zhi-2025-Continuous-Path">1</a></sup> with minimal stop-starts for porous designs. By introducing <em>surface-toolpath twins</em> interconvertible through efficient slicing and surface reconstruction algorithms, I have built a <em>bidirectional design-to-production process</em>⁠<sup><a href="#Zhi-2025-Overhang-2">2</a></sup> that combines expertise in form-finding and fabrication-oriented design. Finally, <em><a href="/projects/scaled-fabrication-models/">scaled fabrication models</a></em>⁠<sup><a href="#Zhi-2024-Non-Parallel-3DP">4</a></sup>, 3D-printed in the same way as in actual construction, verify printing schemes and foster low-cost design iterations and communication.</p>
+</div><div class="strip"><a class="card" aria-label="Ovenbird: 3D Printing Slicer Plugin" href="/projects/ovenbird/"><img src="/_astro/cover.nvNSvKGS_ZRL8Xv.webp" srcset="/_astro/cover.nvNSvKGS_3f1GC.webp 480w, /_astro/cover.nvNSvKGS_2nVMCX.webp 800w, /_astro/cover.nvNSvKGS_2q2vbh.webp 1200w" alt sizes="(min-width: 1160px) 260px, 46vw" loading="lazy" decoding="async" width="1890" height="1063"><div class="peek"><h4>Ovenbird: 3D Printing Slicer Plugin</h4><p>A Grasshopper plugin that generates, analyzes, and optimizes toolpaths for large-format concrete and multi-material 3D printing.</p><p class="meta">Rhino / Grasshopper · 2022 – Present</p></div></a><script type="module">var e=e=>e.target.closest(`.card:has(.peek)`),t=0,n=0,r=0,i=!1,a=!1;document.addEventListener(`pointerdown`,o=>{if(clearTimeout(t),i=!1,!(a=o.pointerType===`touch`))return;let s=e(o);document.querySelectorAll(`.card.show`).forEach(e=>e!==s&&e.classList.remove(`show`)),s&&([n,r]=[o.clientX,o.clientY],t=window.setTimeout(()=>{i=!0,s.classList.add(`show`)},400))}),document.addEventListener(`pointermove`,e=>{Math.hypot(e.clientX-n,e.clientY-r)>10&&clearTimeout(t)});for(let e of[`pointerup`,`pointercancel`])document.addEventListener(e,()=>clearTimeout(t));document.addEventListener(`click`,t=>{i&&e(t)&&t.preventDefault(),i=!1}),document.addEventListener(`contextmenu`,t=>{a&&e(t)&&t.preventDefault()});</script><a class="card" aria-label="Automated Toolpath Design for 3D Printing" href="/projects/automated-toolpath/"><img src="/_astro/panel-detail.SMaXx5p3_1SBh2H.webp" srcset="/_astro/panel-detail.SMaXx5p3_Z2gs9Al.webp 480w, /_astro/panel-detail.SMaXx5p3_Zp492o.webp 800w, /_astro/panel-detail.SMaXx5p3_1hYORl.webp 1200w" alt sizes="(min-width: 1160px) 260px, 46vw" loading="lazy" decoding="async" width="2400" height="1350"><div class="peek"><h4>Automated Toolpath Design for 3D Printing</h4><p>An automated framework that turns complex, porous concrete components into printable, as-continuous-as-possible toolpaths.</p><p class="meta">2022 – Present · Hangai Prize</p></div></a><a class="card" aria-label="Overhang Optimization for 3D Printing" href="/projects/overhang-optimization/"><img src="/_astro/clay.DBuwudk8_Z84Dad.webp" srcset="/_astro/clay.DBuwudk8_2TvvL.webp 480w, /_astro/clay.DBuwudk8_1WxJj6.webp 800w, /_astro/clay.DBuwudk8_ZJ3fba.webp 1200w" alt sizes="(min-width: 1160px) 260px, 46vw" loading="lazy" decoding="async" width="1920" height="1080"><div class="peek"><h4>Overhang Optimization for 3D Printing</h4><p>Three generations of methods that adjust a shape or its toolpath just enough to be printed without support.</p><p class="meta">2023 – Present</p></div></a><a class="card" aria-label="3D-Printed Scaled Fabrication Models" href="/projects/scaled-fabrication-models/"><img src="/_astro/holding.YBFGP9hW_20iuzV.webp" srcset="/_astro/holding.YBFGP9hW_2mvlEe.webp 480w, /_astro/holding.YBFGP9hW_1j72sl.webp 800w, /_astro/holding.YBFGP9hW_Z1bwDsn.webp 1200w" alt sizes="(min-width: 1160px) 260px, 46vw" loading="lazy" decoding="async" width="2000" height="1125"><div class="peek"><h4>3D-Printed Scaled Fabrication Models</h4><p>1:10 models, printed the same way as the real structure, that test fabrication ideas on a desktop printer.</p><p class="meta">2024 – 2025</p></div></a></div><div class="section-head sub"><h3>Selected Publications</h3><div class="seg" role="group" aria-label="Authors" data-names><span>Authors</span><button type="button" value="short" aria-pressed="true">Short</button><button type="button" value="full" aria-pressed="false">Full</button></div><script type="module">var e=document.querySelectorAll(`[data-names]`);e.forEach(t=>t.addEventListener(`click`,t=>{let n=t.target.closest(`button`);if(!n)return;let r=n.getBoundingClientRect().top;document.documentElement.classList.toggle(`full-names`,n.value===`full`),e.forEach(e=>e.querySelectorAll(`button`).forEach(e=>e.setAttribute(`aria-pressed`,String(e.value===n.value)))),window.scrollBy({top:n.getBoundingClientRect().top-r,behavior:`instant`})}));</script></div><article class="pub" id="Zhi-2025-Continuous-Path"><span class="anchor" id="AutomatedToolpathDesignof3D"></span><img src="/_astro/Zhi-2025-Continuous-Path.DAIerD0p_Z1JIFKG.webp" srcset="/_astro/Zhi-2025-Continuous-Path.DAIerD0p_Z1yM1Ea.webp 240w, /_astro/Zhi-2025-Continuous-Path.DAIerD0p_Z1yWplh.webp 480w" alt sizes="160px" loading="lazy" decoding="async" width="960" height="540"><div><h3><span class="num">1.</span> Automated Toolpath Design of 3D Concrete Printing Structural Components</h3><p class="authors"><span class="short"><span class="me">Y. Zhi</span>, H. Chai, T. Teng, M. Akbarzadeh</span><span class="full"><span class="me">Yefan Zhi</span>, Hua Chai, Teng Teng, Masoud Akbarzadeh</span></p><p class="meta"><span>Additive Manufacturing 2025</span><strong class="impact"> IF=10.3</strong></p><p class="links"><a href="/projects/automated-toolpath/">Project: Automated Toolpath Design for 3D Printing</a><a href="/projects/overhang-optimization/">Project: Overhang Optimization for 3D Printing</a><a href="/projects/ovenbird/">Software: Ovenbird</a><a href="https://psl.design.upenn.edu/project/automated-toolpath-design-of-3d-concrete-printing-structural-components/">Lab Project Page</a><a href="https://www.sciencedirect.com/science/article/pii/S2214860425000260">Paper</a><a href="https://github.com/yefan-zhi/yefan-zhi-publications/blob/main/011%20Automated%20toolpath%20design%20of%203D%20concrete%20printing%20structural%20components.pdf">PDF</a><a href="https://github.com/yefan-zhi/automated-toolpath">Data</a><button type="button" data-bibtex="@article{Zhi-2025-Continuous-Path,
+  author = {Yefan Zhi and Hua Chai and Teng Teng and Masoud Akbarzadeh},
+  journal = {Additive Manufacturing},
+  title = {Automated toolpath design of {3D} concrete printing structural components},
+  year = {2025},
+  issn = {2214-8604},
+  pages = {104662},
+  volume = {100},
+  abstract = {3D concrete printing (3DCP) structural components for construction assemblies are known for reduced material use and enhanced efficiency and design freedom. This article investigates the limitations in the geometrical and toolpath design of 3DCP structural components and presents an automated and comprehensive approach to their toolpath design and optimization. It exploits hierarchical geometric data structures and graph algorithms to achieve the following features: (1) By analyzing the overhang of toolpaths, the method offers quantitative criteria for determining the buildability of the components and predicting failure, thus assisting design decisions. (2) It provides toolpath offsetting and filleting methods that can enhance the dimensional accuracy of the print concerning layer line textures and overfills. (3) For branching and porous geometries, the method creates as-continuous-as-possible toolpaths with minimal stop-starts based on their topologies, thus reducing seam defects. (4) It converts the toolpath into efficient visualization meshes representing layer line textures and toolpath meshes compatible with finite elements analysis. The proposed method is implemented as a plug-in software within the environment of Grasshopper® for Rhino® to facilitate designers and engineers working with 3DCP. The effectiveness and versatility of the tool are demonstrated through the toolpath design and printing of four sets of examples. The tool reduces the number of toolpaths by 90},
+  doi = {10.1016/j.addma.2025.104662},
+  keywords = {3D concrete printing, Design automation, Porous structure, Buildability, Path planning, Continuous toolpath, Surface reconstruction},
+  url = {https://www.sciencedirect.com/science/article/pii/S2214860425000260}
+}" data-copied="Copied">Copy BibTeX</button></p></div></article><script type="module">document.querySelectorAll(`[data-bibtex]`).forEach(e=>{let t=e.textContent;e.addEventListener(`click`,async()=>{try{await navigator.clipboard.writeText(e.dataset.bibtex),e.textContent=e.dataset.copied}catch{window.prompt(`BibTeX`,e.dataset.bibtex)}setTimeout(()=>e.textContent=t,1500)})});</script><article class="pub" id="Zhi-2025-Overhang-2"><span class="anchor" id="Surface-ToolpathTwinsofShellComponents"></span><img src="/_astro/Zhi-2025-Overhang.cjwc28l6_Z1dnDlH.webp" srcset="/_astro/Zhi-2025-Overhang.cjwc28l6_ZLsTvO.webp 240w, /_astro/Zhi-2025-Overhang.cjwc28l6_1CnTH3.webp 480w" alt sizes="160px" loading="lazy" decoding="async" width="960" height="540"><div><h3><span class="num">2.</span> Surface-Toolpath Twins of Shell Components in 3D Concrete Printing for Optimized Buildability and Surface Quality</h3><p class="authors"><span class="short"><span class="me">Y. Zhi</span>, M. Akbarzadeh</span><span class="full"><span class="me">Yefan Zhi</span>, Masoud Akbarzadeh</span></p><p class="meta"><span>Journal of the IASS 2025</span> (Extended from conference version)<strong class="award"> <a href="https://iass-structures.org/Hangai-Prize">Hangai Prize (Best researcher under 30)</a></strong></p><p class="links"><a href="/projects/automated-toolpath/">Project: Automated Toolpath Design for 3D Printing</a><a href="/projects/overhang-optimization/">Project: Overhang Optimization for 3D Printing</a><a href="/projects/ovenbird/">Software: Ovenbird</a><a href="/projects/klimastol/">Project: KlimaStol</a><a href="https://psl.design.upenn.edu/project/surface-toolpath-twins-of-shell-components-in-3d-concrete-printing/">Lab Project Page</a><a href="https://www.ingentaconnect.com/content/iass/jiass/2025/00000066/00000004/art00003">Paper</a><a href="https://github.com/yefan-zhi/yefan-zhi-publications/blob/main/021%20Surface%E2%80%90Toolpath%20Twins%20of%20Shell%20Components%20in%203D%20Concrete%20Printing%20for%20Optimized%20Buildability%20and%20Surface%20Quality.pdf">PDF</a><a href="https://github.com/yefan-zhi/surface-toolpath-twins">Data</a><button type="button" data-bibtex="@article{Zhi-2025-Overhang-2,
+  author = {Zhi, Yefan and Akbarzadeh, Masoud},
+  journal = {Journal of the International Association for Shell and Spatial Structures},
+  title = {Surface-Toolpath Twins of Shell Components in {3D} Concrete Printing for Optimized Buildability and Surface Quality},
+  year = {2025},
+  issn = {1028-365X},
+  number = {4},
+  pages = {226-242},
+  volume = {66},
+  doi = {doi:10.20898/j.iass.2025.015},
+  eissn = {1996-9015},
+  itemtype = {ARTICLE},
+  keyword = {TOOLPATH DESIGN, CONTINUOUS SHELLS, DESIGN FOR MANUFACTURING, SURFACE RECONSTRUCTION, SHAPE STYLIZATION, BUILDABILITY, 3D CONCRETE PRINTING},
+  parent_itemid = {infobike://iass/jiass},
+  publishercode = {iass},
+  url = {https://www.ingentaconnect.com/content/iass/jiass/2025/00000066/00000004/art00003}
+}" data-copied="Copied">Copy BibTeX</button></p></div></article><article class="pub" id="Zhi-2026-Overhang"><span class="anchor" id="Support-FreePlanarShellPrintingof"></span><span class="anchor" id="ToolpathOverhangOptimizationforthe"></span><img src="/_astro/Zhi-2026-Overhang.De38Y_so_UCbd6.webp" srcset="/_astro/Zhi-2026-Overhang.De38Y_so_Z1mQwel.webp 240w, /_astro/Zhi-2026-Overhang.De38Y_so_UCbd6.webp 465w" alt sizes="160px" loading="lazy" decoding="async" width="465" height="262"><div><h3><span class="num">3.</span> Support-Free Planar Shell Printing of Arbitrary Shapes</h3><p class="authors"><span class="short"><span class="me">Y. Zhi</span>, M. Akbarzadeh</span><span class="full"><span class="me">Yefan Zhi</span>, Masoud Akbarzadeh</span></p><p class="meta"><span>Under Review</span> with Preprint</p><p class="links"><a href="/projects/overhang-optimization/">Project: Overhang Optimization for 3D Printing</a><a href="/projects/ovenbird/">Software: Ovenbird</a><a href="https://arxiv.org/abs/2611.00371">arXiv</a><a href="https://arxiv.org/pdf/2611.00371">PDF</a><button type="button" data-bibtex="@misc{Zhi-2026-Overhang,
+      title={Toolpath Overhang Optimization for the Large-Format 3D Printing of Bespoke Shapes}, 
+      author={Yefan Zhi and Masoud Akbarzadeh},
+      year={2026},
+      eprint={2611.00371},
+      archivePrefix={arXiv},
+      primaryClass={cs.GR},
+      url={https://arxiv.org/abs/2611.00371}, 
+}" data-copied="Copied">Copy BibTeX</button></p></div></article><article class="pub" id="Zhi-2024-Non-Parallel-3DP"><span class="anchor" id="Designing3D-PrintedConcreteStructureswith"></span><img src="/_astro/Zhi-2024-Non-Parallel-3DP.D8gvq2Ab_Z20vhdf.webp" srcset="/_astro/Zhi-2024-Non-Parallel-3DP.D8gvq2Ab_2uQUkH.webp 240w, /_astro/Zhi-2024-Non-Parallel-3DP.D8gvq2Ab_1p72eE.webp 480w" alt sizes="160px" loading="lazy" decoding="async" width="960" height="540"><div><h3><span class="num">4.</span> Designing 3D-Printed Concrete Structures with Scaled Fabrication Models</h3><p class="authors"><span class="short"><span class="me">Y. Zhi</span>, T. Teng, M. Akbarzadeh</span><span class="full"><span class="me">Yefan Zhi</span>, Teng Teng, Masoud Akbarzadeh</span></p><p class="meta"><span>Architectural Intelligence 2024</span></p><p class="links"><a href="/projects/scaled-fabrication-models/">Project: 3D-Printed Scaled Fabrication Models</a><a href="https://psl.design.upenn.edu/project/designing-3d-printed-concrete-structures-with-scaled-fabrication-models/">Lab Project Page</a><a href="https://link.springer.com/article/10.1007/s44223-024-00070-3">Paper</a><a href="https://github.com/yefan-zhi/yefan-zhi-publications/blob/main/005%20Designing%203D%E2%80%91printed%20concrete%20structures.pdf">PDF</a><button type="button" data-bibtex="@article{Zhi-2024-Non-Parallel-3DP,
+  author = {Yefan Zhi and Teng Teng and Masoud Akbarzadeh},
+  journal = {Architectural Intelligence},
+  title = {Designing {3D}-printed concrete structures with scaled fabrication models},
+  year = {2024},
+  month = {8},
+  pages = {1--16},
+  volume = {3},
+  doi = {10.1007/s44223-024-00070-3},
+  issue = {1},
+  publisher = {Springer Science and Business Media LLC},
+  url = {http://dx.doi.org/10.1007/s44223-024-00070-3}
+}" data-copied="Copied">Copy BibTeX</button></p></div></article></section><section id="structural-systems-by-3d-concrete"><h2>Structural Systems by 3D Concrete Printing</h2><div class="prose"><p>3DCP allowed for the effective realization of innovative, <em>modular</em> structural systems that integrate <em>efficient funicular geometries</em> with <em>tailored functionality</em>. The <em>geometrically complex</em> components that would otherwise require sophisticated formwork and intensive labor can be directly printed with minimal material use and high fidelity using my method⁠<sup><a href="#Zhi-2026-3DP-Modular">1</a></sup>. By connecting form-finding results with toolpath design and optimization methods and <em>precisely embedding reinforcement conduits</em>, my collaborators and I have designed and fabricated <em><a href="/projects/diamanti/">post-tensioned concrete beams</a></em>⁠<sup><a href="#Chai-2026-3DP-Canopy">2</a>, <a href="#Akbarzadeh-2024-3DP-Canopy">3</a></sup> at multiple scales. Through nonplanar printing and dimensional-accuracy control methods, we extend this approach to build <em><a href="/projects/dual-banded-floor/">two-way post-tensioned modular floors</a></em>⁠<sup><a href="#Zhi-2025-3DP-Floor">4</a>, <a href="#Motavaselian-2026-3DP-Floor">5</a></sup>. With <em>minimal mass and maximized surface area</em>, these efficient structures can be printed using carbon-absorbing concrete to <em>reduce carbon footprint and save operational energy</em> for thermal comfort throughout their life cycles.</p>
+</div><div class="strip"><a class="card" aria-label="3D-Printed Dual-Banded Concrete Floor" href="/projects/dual-banded-floor/"><img src="/_astro/cover.CNzvFCoQ_2uxfPT.webp" srcset="/_astro/cover.CNzvFCoQ_ZkfcpO.webp 480w, /_astro/cover.CNzvFCoQ_20ryvw.webp 800w, /_astro/cover.CNzvFCoQ_E4C2q.webp 1200w" alt sizes="(min-width: 1160px) 260px, 46vw" loading="lazy" decoding="async" width="2000" height="1125"><div class="peek"><h4>3D-Printed Dual-Banded Concrete Floor</h4><p>A full-scale, post-tensioned funicular floor assembled from 3D-printed concrete segments, using 40% less concrete than a typical post-tensioned slab.</p><p class="meta">2024 – 2026</p></div></a><a class="card" aria-label="Diamanti: 3D-Printed Post-Tensioned Beam" href="/projects/diamanti/"><img src="/_astro/beam.CDWBg8yl_Z1OH6oI.webp" srcset="/_astro/beam.CDWBg8yl_23WnQK.webp 480w, /_astro/beam.CDWBg8yl_Z16Aw9Q.webp 800w, /_astro/beam.CDWBg8yl_L17E7.webp 1200w" alt sizes="(min-width: 1160px) 260px, 46vw" loading="lazy" decoding="async" width="2000" height="1125"><div class="peek"><h4>Diamanti: 3D-Printed Post-Tensioned Beam</h4><p>A 3D-printed, post-tensioned funicular concrete beam for bridges and floors, exhibited in Venice alongside the 2025 Architecture Biennale.</p><p class="meta">2022 – 2025 · May – Nov 2025 (exhibition) · ECC Design Award</p></div></a><a class="card" aria-label="3D-Printed Undulating Porous Seabed Structures" href="/projects/wave-focusing-seabed/"><img src="/_astro/module.M3Hs86fD_xlMhp.webp" srcset="/_astro/module.M3Hs86fD_Z2pJzVs.webp 480w, /_astro/module.M3Hs86fD_Z25PoRp.webp 800w, /_astro/module.M3Hs86fD_Z1NKNvu.webp 1200w" alt sizes="(min-width: 1160px) 260px, 46vw" loading="lazy" decoding="async" width="2000" height="1125"><div class="peek"><h4>3D-Printed Undulating Porous Seabed Structures</h4><p>Porous 3D-printed concrete modules that shape the seabed to concentrate ocean wave energy.</p><p class="meta">2025 – 2026</p></div></a><a class="card" aria-label="KlimaStol: 3D-Printed Cooling Chair" href="/projects/klimastol/"><img src="/_astro/robot.D6L-1pb8_26r3Kr.webp" srcset="/_astro/robot.D6L-1pb8_A3Eay.webp 480w, /_astro/robot.D6L-1pb8_Z29qHH2.webp 800w, /_astro/robot.D6L-1pb8_Z1ewvnu.webp 1200w" alt sizes="(min-width: 1160px) 260px, 46vw" loading="lazy" decoding="async" width="2001" height="1126"><div class="peek"><h4>KlimaStol: 3D-Printed Cooling Chair</h4><p>A concrete outdoor chair, cooled by circulating water, that relieves heat stress on hot days.</p><p class="meta">2025</p></div></a></div><div class="section-head sub"><h3>Selected Publications</h3><div class="seg" role="group" aria-label="Authors" data-names><span>Authors</span><button type="button" value="short" aria-pressed="true">Short</button><button type="button" value="full" aria-pressed="false">Full</button></div></div><article class="pub" id="Zhi-2026-3DP-Modular"><span class="anchor" id="ToolpathOptimizationofComplex3D"></span><img src="/_astro/Zhi-2026-3DP-Modular.BjEDsYDZ_2uE10k.webp" srcset="/_astro/Zhi-2026-3DP-Modular.BjEDsYDZ_2pJ81E.webp 240w, /_astro/Zhi-2026-3DP-Modular.BjEDsYDZ_2hTOuh.webp 480w" alt sizes="160px" loading="lazy" decoding="async" width="945" height="531"><div><h3><span class="num">1.</span> Toolpath Optimization of Complex 3D Concrete Printed Modular Structures</h3><p class="authors"><span class="short"><span class="me">Y. Zhi</span>, M. E. Ororbia, A. Motavaselian, H. Chai, M. Akbarzadeh</span><span class="full"><span class="me">Yefan Zhi</span>, Maximilian E. Ororbia, Amir Motavaselian, Hua Chai, Masoud Akbarzadeh</span></p><p class="meta"><span>Under Review</span></p><p class="links"><a href="/projects/automated-toolpath/">Project: Automated Toolpath Design for 3D Printing</a><a href="/projects/ovenbird/">Software: Ovenbird</a><a href="/projects/dual-banded-floor/">Project: 3D-Printed Dual-Banded Concrete Floor</a></p></div></article><article class="pub" id="Chai-2026-3DP-Canopy"><span class="anchor" id="Design-to-FabricationWorkflowfor3DConcrete"></span><img src="/_astro/Chai-2026-3DP-Canopy.CHbTWKI8_Z2754Sy.webp" srcset="/_astro/Chai-2026-3DP-Canopy.CHbTWKI8_Z1tHiQq.webp 240w, /_astro/Chai-2026-3DP-Canopy.CHbTWKI8_Z1BwBnN.webp 480w" alt sizes="160px" loading="lazy" decoding="async" width="960" height="540"><div><h3><span class="num">2.</span> Design-to-Fabrication Workflow for 3D Concrete Printed Structures with Embedded Periodic Anticlastic Surfaces</h3><p class="authors"><span class="short">H. Chai, M. Bernhard, <span class="me">Y. Zhi</span>, M. E. Ororbia, M. Akbarzadeh</span><span class="full">Hua Chai, Mathias Bernhard, <span class="me">Yefan Zhi</span>, Maximilian E. Ororbia, Masoud Akbarzadeh</span></p><p class="meta"><span>Automation in Construction 2026</span><strong class="impact"> IF=11.5</strong></p><p class="links"><a href="/projects/diamanti/">Project: Diamanti</a><a href="https://psl.design.upenn.edu/project/diamanti-3d-printed-post-tensioned-concrete-canopy/">Lab Project Page</a><a href="https://www.sciencedirect.com/science/article/abs/pii/S0926580526000968">Paper</a><a href="https://github.com/yefan-zhi/yefan-zhi-publications/blob/main/020%20Design-to-fabrication%20workflow%20for%203D%20concrete%20printed%20structures%20with.pdf">PDF</a><button type="button" data-bibtex="@article{Chai-2026-3DP-Canopy,
+  author = {Chai, Hua and Bernhard, Mathias and Zhi, Yefan and Ororbia, Maximilian E. and Akbarzadeh, Masoud},
+  journal = {Automation in Construction},
+  title = {Design-to-fabrication workflow for {3D} concrete printed structures with embedded periodic anticlastic surfaces},
+  year = {2026},
+  issn = {0926-5805},
+  pages = {106855},
+  volume = {185},
+  doi = {10.1016/j.autcon.2026.106855},
+  keywords = {Computational form-finding, Additive manufacturing, 3D concrete printing, Polyhedral graphic statics, Volumetric modeling, Triply periodic minimal surface, Toolpath generation, Structural optimization},
+  publisher = {Elsevier BV}
+}" data-copied="Copied">Copy BibTeX</button></p></div></article><article class="pub" id="Akbarzadeh-2024-3DP-Canopy"><span class="anchor" id="Diamanti3D-Printed,Post-TensionedConcreteCanopy"></span><img src="/_astro/Akbarzadeh-2024-3DP-Canopy.V0MXmLlO_1zMrDz.webp" srcset="/_astro/Akbarzadeh-2024-3DP-Canopy.V0MXmLlO_Z1STnLq.webp 240w, /_astro/Akbarzadeh-2024-3DP-Canopy.V0MXmLlO_Z1eiHNT.webp 480w" alt sizes="160px" loading="lazy" decoding="async" width="960" height="540"><div><h3><span class="num">3.</span> Diamanti: 3D-Printed, Post-Tensioned Concrete Canopy</h3><p class="authors"><span class="short">M. Akbarzadeh, H. Chai, <span class="me">Y. Zhi</span>, M. E. Ororbia, T. Teng et al.</span><span class="full">Masoud Akbarzadeh, Hua Chai, <span class="me">Yefan Zhi</span>, Maximilian E. Ororbia, Teng Teng, Mathias Bernhard, Damon Bolhassani, Fahimeh Yavartanoo, Javier Tapia, Karolina Pajak, Mylene Bernard, Leon Trousset, Paul Kassabian, Blaise Waligun</span></p><p class="meta"><span>FABRICATE 2024</span><i> Copenhagen, Denmark</i></p><p class="links"><a href="/projects/diamanti/">Project: Diamanti</a><a href="https://psl.design.upenn.edu/project/diamanti-3d-printed-post-tensioned-concrete-canopy/">Lab Project Page</a><a href="https://www.jstor.org/stable/jj.11374766.40">Paper</a><a href="https://github.com/yefan-zhi/yefan-zhi-publications/blob/main/004%20Diamanti%203D-Printed,%20Post-tensioned%20Concrete%20Canopy.pdf">PDF</a><button type="button" data-bibtex="@inproceedings{Akbarzadeh-2024-3DP-Canopy,
+  author = {Masoud Akbarzadeh and Hua Chai and Yefan Zhi and Maximilian E. Ororbia and Teng Teng and Mathias Bernhard and Damon (Mohammad) Bolhassani and Fahimeh Yavartanoo and Javier Tapia and Karolina Pajak and Mylène Bernard and Leon Trousset and Paul Kassabian and Blaise Waligun},
+  booktitle = {FABRICATE 2024: Creating Resourceful Futures},
+  title = {Diamanti: {3D}-Printed, Post-tensioned Concrete Canopy},
+  year = {2024},
+  address = {Copenhagen, Denmark},
+  month = {April 4-6},
+  pages = {292-301},
+  doi = {10.2307/jj.11374766.40}
+}" data-copied="Copied">Copy BibTeX</button></p></div></article><article class="pub" id="Zhi-2025-3DP-Floor"><span class="anchor" id="ToolpathOptimizationforaPost-Tensioned"></span><img src="/_astro/Zhi-2025-3DP-Floor-segments.Dkre1Gt9_Z1ivy7I.webp" srcset="/_astro/Zhi-2025-3DP-Floor-segments.Dkre1Gt9_Zjj2yA.webp 240w, /_astro/Zhi-2025-3DP-Floor-segments.Dkre1Gt9_1UzTIB.webp 480w" alt sizes="160px" loading="lazy" decoding="async" width="1600" height="900"><div><h3><span class="num">4.</span> Toolpath Optimization for a Post-Tensioned Concrete 3D-Printed Floor Structure</h3><p class="authors"><span class="short"><span class="me">Y. Zhi</span>, M. E. Ororbia, A. Motavaselian, H. Chai, A. Machado Romero et al.</span><span class="full"><span class="me">Yefan Zhi</span>, Maximilian E. Ororbia, Amir Motavaselian, Hua Chai, Andrea Machado Romero, Meizhu Xu, Fang Sun, Masoud Akbarzadeh</span></p><p class="meta"><span>ACM Symposium on Computational Fabrication (SCF) 2025</span> (Adjunct)<i> Cambridge, MA, USA</i></p><p class="links"><a href="/projects/dual-banded-floor/">Project: 3D-Printed Dual-Banded Concrete Floor</a><a href="https://psl.design.upenn.edu/project/3d-printed-dual-banded-high-performance-concrete-floor/">Lab Project Page</a><a href="https://dl.acm.org/doi/10.1145/3774746.3779257">Paper</a><a href="https://github.com/yefan-zhi/yefan-zhi-publications/blob/main/019%20Toolpath%20Optimization%20for%20a%20Post-Tensioned%20Concrete%203D-Printed%20Floor%20Structure.pdf">PDF</a><button type="button" data-bibtex="@inproceedings{Zhi-2025-3DP-Floor,
+  author = {Zhi, Yefan and Ororbia, Maximilian E. and Motavaselian, Amir and Chai, Hua and Machado Romero, Andrea and Xu, Meizhu and Sun, Fang and Akbarzadeh, Masoud},
+  booktitle = {Adjunct Proceedings of the 10th ACM Symposium on Computational Fabrication},
+  title = {Toolpath Optimization for a Post-Tensioned Concrete {3D}-Printed Floor Structure},
+  year = {2025},
+  address = {Cambridge, MA, USA},
+  month = {November 20-21},
+  pages = {1--3},
+  publisher = {ACM},
+  doi = {10.1145/3774746.3779257}
+}" data-copied="Copied">Copy BibTeX</button></p></div></article><article class="pub" id="Motavaselian-2026-3DP-Floor"><span class="anchor" id="3D-PrintedDual-BandedPost-TensionedFunicularConcrete"></span><img src="/_astro/Motavaselian-2026-3DP-Floor.DS11Yuim_uqVmn.webp" srcset="/_astro/Motavaselian-2026-3DP-Floor.DS11Yuim_Z1Q4kpj.webp 240w, /_astro/Motavaselian-2026-3DP-Floor.DS11Yuim_2vucaE.webp 480w" alt sizes="160px" loading="lazy" decoding="async" width="960" height="540"><div><h3><span class="num">5.</span> 3D-Printed Dual-Banded Post-Tensioned Funicular Concrete Floor</h3><p class="authors"><span class="short">A. Motavaselian, <span class="me">Y. Zhi</span>, H. Chai, M. E. Ororbia, A. Machado Romero et al.</span><span class="full">Amir Motavaselian, <span class="me">Yefan Zhi</span>, Hua Chai, Maximilian E. Ororbia, Andrea Machado Romero, Mahsa Sadat Masalegoo, Fariborz Sanjari, Noah Callantine, Blaise A. Waligun, Paul E. Kassabian, Ryan Welch, Masoud Akbarzadeh</span></p><p class="meta"><span>Under Review</span></p><p class="links"><a href="/projects/dual-banded-floor/">Project: 3D-Printed Dual-Banded Concrete Floor</a><a href="https://psl.design.upenn.edu/project/3d-printed-dual-banded-high-performance-concrete-floor/">Lab Project Page</a></p></div></article></section><section id="polyhedral-graphic-statics"><h2>Accessible and Buildable Form-Finding by Polyhedral Graphic Statics</h2><div class="prose"><p>The <em>form-finding</em> method of <em><a href="/projects/polyhedral-graphic-statics/">polyhedral graphic statics</a></em> (PGS)⁠<sup><a href="#Akbarzadeh-2025-Graphic-Statics">1</a></sup> uses reciprocal force and form diagrams to design efficient funicular structures that bear axial forces. My research investigates strategies for embedding <em>implicit constraints</em>, such as <em>symmetry</em>⁠<sup><a href="#Zhi-2026-Symmetry">2</a></sup>, to make PGS form-finding more <em>intuitive</em> and thus <em>accessible</em> to general users. I also develop algorithms to assist the establishment of complex PGS graph data structures that <em>combine tension and compression</em>⁠<sup><a href="#Chai-2025-Graphic-Statics">3</a></sup>, making the design of such structures more direct. I am currently working on the <em>fabrication-oriented optimization</em> of PGS, connecting it to both low- and high-tech construction methods and expanding its application in practice.</p>
+</div><div class="strip"><a class="card" aria-label="PolyFrame 2: Structural Form-Finding Plugin" href="/projects/polyframe/"><img src="/_astro/cover.B82NGscQ_Z1sJe7N.webp" srcset="/_astro/cover.B82NGscQ_Laoqv.webp 480w, /_astro/cover.B82NGscQ_Z1XjXr5.webp 800w, /_astro/cover.B82NGscQ_ZFiE5W.webp 1200w" alt sizes="(min-width: 1160px) 260px, 46vw" loading="lazy" decoding="async" width="2835" height="1594"><div class="peek"><h4>PolyFrame 2: Structural Form-Finding Plugin</h4><p>A geometry-based structural form-finding plugin for Rhino and Grasshopper, built on polyhedral graphic statics.</p><p class="meta">Rhino / Grasshopper · 2025 – Present</p></div></a><a class="card" aria-label="3D-Printed Deployable Structures" href="/projects/deployable-structures/"><img src="/_astro/cover.fkmVw7Xl_ZvRhG7.webp" srcset="/_astro/cover.fkmVw7Xl_Z1sbuOY.webp 480w, /_astro/cover.fkmVw7Xl_Rvg6m.webp 800w, /_astro/cover.fkmVw7Xl_1dlgXS.webp 1200w" alt sizes="(min-width: 1160px) 260px, 46vw" loading="lazy" decoding="async" width="2001" height="1126"><div class="peek"><h4>3D-Printed Deployable Structures</h4><p>Multi-material lattices printed flat that fold themselves into a curved canopy as they dry, without molds.</p><p class="meta">2023 – Present</p></div></a><a class="card" aria-label="Polyhedral Graphic Statics Methods" href="/projects/polyhedral-graphic-statics/"><img src="/_astro/bridge-top.CEI1AlVc_Z17pSwj.webp" srcset="/_astro/bridge-top.CEI1AlVc_ZUycJ6.webp 480w, /_astro/bridge-top.CEI1AlVc_40nWm.webp 800w, /_astro/bridge-top.CEI1AlVc_15Dzwx.webp 1200w" alt sizes="(min-width: 1160px) 260px, 46vw" loading="lazy" decoding="async" width="1344" height="756"><div class="peek"><h4>Polyhedral Graphic Statics Methods</h4><p>Extending a geometric method for 3D structural form-finding with symmetry, clear design controls, and combined tension and compression.</p><p class="meta">2025 – Present</p></div></a><a class="card" aria-label="Diamanti: 3D-Printed Post-Tensioned Beam" href="/projects/diamanti/"><img src="/_astro/beam.CDWBg8yl_Z1OH6oI.webp" srcset="/_astro/beam.CDWBg8yl_23WnQK.webp 480w, /_astro/beam.CDWBg8yl_Z16Aw9Q.webp 800w, /_astro/beam.CDWBg8yl_L17E7.webp 1200w" alt sizes="(min-width: 1160px) 260px, 46vw" loading="lazy" decoding="async" width="2000" height="1125"><div class="peek"><h4>Diamanti: 3D-Printed Post-Tensioned Beam</h4><p>A 3D-printed, post-tensioned funicular concrete beam for bridges and floors, exhibited in Venice alongside the 2025 Architecture Biennale.</p><p class="meta">2022 – 2025 · May – Nov 2025 (exhibition) · ECC Design Award</p></div></a><a class="card" aria-label="Glass Bridge" href="/projects/glass-bridge/"><img src="/_astro/cover.DEB6ddYz_Z2rEuLw.webp" srcset="/_astro/cover.DEB6ddYz_Z2s4z36.webp 480w, /_astro/cover.DEB6ddYz_Z7mN6K.webp 800w, /_astro/cover.DEB6ddYz_M40dV.webp 1200w" alt sizes="(min-width: 1160px) 260px, 46vw" loading="lazy" decoding="async" width="2000" height="1125"><div class="peek"><h4>Glass Bridge</h4><p>An ultra-thin, high-performance bridge made of hollow glass units, exhibited at the Corning Museum of Glass.</p><p class="meta">2023 – 2025 · Dec 2024 – Sept 2025 (exhibition) · Gold Prize, Design Educates Awards 2026 (Design for Impact)</p></div></a><a class="card" aria-label="Floralis: ETFE-Clad Timber Pavilion" href="/projects/floralis/"><img src="/_astro/pavilion.CVirXk4T_1VQFW5.webp" srcset="/_astro/pavilion.CVirXk4T_Z1tlgr0.webp 480w, /_astro/pavilion.CVirXk4T_nDkCy.webp 800w, /_astro/pavilion.CVirXk4T_Z1A6CPg.webp 1200w" alt sizes="(min-width: 1160px) 260px, 46vw" loading="lazy" decoding="async" width="2000" height="1125"><div class="peek"><h4>Floralis: ETFE-Clad Timber Pavilion</h4><p>A lightweight timber and ETFE pavilion prototyped to protect petrified tree stumps at a national monument in Colorado.</p><p class="meta">2023 – 2024</p></div></a></div><div class="section-head sub"><h3>Selected Publications</h3><div class="seg" role="group" aria-label="Authors" data-names><span>Authors</span><button type="button" value="short" aria-pressed="true">Short</button><button type="button" value="full" aria-pressed="false">Full</button></div></div><article class="pub" id="Akbarzadeh-2025-Graphic-Statics"><span class="anchor" id="BroaderApplicationsofPolyhedralGraphical"></span><img src="/_astro/Akbarzadeh-2025-Graphic-Statics.CSI6AqY0_Z2tEzQN.webp" srcset="/_astro/Akbarzadeh-2025-Graphic-Statics.CSI6AqY0_Z1ngHlu.webp 240w, /_astro/Akbarzadeh-2025-Graphic-Statics.CSI6AqY0_Z1DbYQ5.webp 480w" alt sizes="160px" loading="lazy" decoding="async" width="960" height="540"><div><h3><span class="num">1.</span> Broader Applications of Polyhedral Graphical Statics</h3><p class="authors"><span class="short">M. Akbarzadeh, <span class="me">Y. Zhi</span>, G. Athanasopoulos, M. Konstantatou, M. E. Ororbia et al.</span><span class="full">Masoud Akbarzadeh, <span class="me">Yefan Zhi</span>, Georgios Athanasopoulos, Marina Konstantatou, Maximilian E. Ororbia, Salma Mozaffari, Teng Teng, Mostafa Akbari, Hao Zheng, Hossein Mofatteh, Hamid Akbarzadeh, Armin Mirabolghasemi, Zakaria Hsain, James Pikul, Yao Lu, Shu Yang, Kun-Hao Yu, Hua Chai, Mohammad Bolhassani, Paria Yavartanoo, Allan McRobie, Joseph Robert Yost, Jens Schneider</span></p><p class="meta"><span>Chapter in <i>Polyhedral Graphical Statics: For Funicular Structural Form Finding</i> by Masoud Akbarzadeh 2025</span> Cambridge University Press<i> Cambridge, UK</i></p><p class="links"><a href="/projects/polyhedral-graphic-statics/">Project: Polyhedral Graphic Statics Methods</a><a href="/projects/polyframe/">Software: PolyFrame 2</a><a href="https://www.cambridge.org/us/universitypress/subjects/engineering/engineering-design-kinematics-and-robotics/polyhedral-graphical-statics-funicular-structural-form-finding">Book</a><button type="button" data-bibtex="@inbook{Akbarzadeh-2025-Graphic-Statics,
+  author = {Akbarzadeh, Masoud and Zhi, Yefan and Athanasopoulos, Georgios and Konstantatou, Marina and Ororbia, Maximilian E. and Mozaffari, Salma and Akbari, Mostafa and Zheng, Hao and Mofatteh, Hossein and Akbarzadeh, Hamid and Armin Mirabolghasemi and Zakaria Hsain and James Pikul and Yao Lu and Shu Yang and Kun-Hao Yu and Hua Chai and Mohammad Bolhassani and Paria Yavartanoo and Allan McRobie and Joseph Robert Yost and Jens Schneider},
+  editor = {Masoud Akbarzadeh},
+  pages = {445–530},
+  publisher = {Cambridge University Press},
+  title = {Broader Applications of Polyhedral Graphic Statics},
+  year = {2025},
+  booktitle = {Polyhedral Graphical Statics: For Funicular Structural Form Finding},
+  doi = {https://doi.org/10.1017/9781108859769.012},
+  place = {Cambridge, UK}
+}" data-copied="Copied">Copy BibTeX</button></p></div></article><article class="pub" id="Zhi-2026-Symmetry"><span class="anchor" id="PointGroupSymmetryofPolyhedral"></span><img src="/_astro/Zhi-2026-Symmetry.DY0kEkVi_sJzDS.webp" srcset="/_astro/Zhi-2026-Symmetry.DY0kEkVi_6wGhc.webp 240w, /_astro/Zhi-2026-Symmetry.DY0kEkVi_2vovv4.webp 480w" alt sizes="160px" loading="lazy" decoding="async" width="893" height="502"><div><h3><span class="num">2.</span> Point Group Symmetry of Polyhedral Diagrams in Graphic Statics</h3><p class="authors"><span class="short"><span class="me">Y. Zhi</span>, Y. Lu, M. Akbarzadeh</span><span class="full"><span class="me">Yefan Zhi</span>, Yao Lu, Masoud Akbarzadeh</span></p><p class="meta"><span>IASS 2026</span><i> Turin, Italy</i></p><p class="links"><a href="/projects/polyhedral-graphic-statics/">Project: Polyhedral Graphic Statics Methods</a><a href="/projects/polyframe/">Software: PolyFrame 2</a><a href="https://arxiv.org/abs/2604.25695">arXiv</a><a href="https://github.com/yefan-zhi/yefan-zhi-publications/blob/main/026%20Point%20Group%20Symmetry%20of%20Polyhedral%20Diagrams%20in%20Graphic%20Statics.pdf">PDF</a><button type="button" data-bibtex="@inproceedings{Zhi-2026-Symmetry,
+	author = {Yefan Zhi and Yao Lu and Masoud Akbarzadeh},
+	booktitle = {Proceedings of the IASS 2026 Symposium: R-Evolution of Shapes: Sustainability, Re-Use, and new Design Paradigms},
+	title = {Point Group Symmetry of Polyhedral Diagrams in Graphic Statics},
+	year = {2026},
+	address = {Turin, Italy},
+	editor = {Manuello Bertetto, A. and Gabriele, S. and Marmo, F. and Micheletti, A.},
+	month = {Sept 14-18},
+	pages = {1-10}
+}" data-copied="Copied">Copy BibTeX</button></p></div></article><article class="pub" id="Chai-2025-Graphic-Statics"><span class="anchor" id="MergedForceDiagramsforExpanded"></span><img src="/_astro/Chai-2025-Graphic-Statics.Cbxs6-nP_26kjol.webp" srcset="/_astro/Chai-2025-Graphic-Statics.Cbxs6-nP_1wvn8m.webp 240w, /_astro/Chai-2025-Graphic-Statics.Cbxs6-nP_qKu2j.webp 480w" alt sizes="160px" loading="lazy" decoding="async" width="960" height="540"><div><h3><span class="num">3.</span> Merged Force Diagrams for Expanded Tension-Compression Design Space in Polyhedral Graphic Statics</h3><p class="authors"><span class="short">H. Chai, Y. Lu, <span class="me">Y. Zhi</span>, M. Akbarzadeh</span><span class="full">Hua Chai, Yao Lu, <span class="me">Yefan Zhi</span>, Masoud Akbarzadeh</span></p><p class="meta"><span>Advances in Architectural Geometry (AAG) 2025</span><i> Cambridge, MA, USA</i></p><p class="links"><a href="/projects/polyhedral-graphic-statics/">Project: Polyhedral Graphic Statics Methods</a><a href="/projects/polyframe/">Software: PolyFrame 2</a><a href="https://github.com/yefan-zhi/yefan-zhi-publications/blob/main/014%20Merged%20Force%20Diagrams%20for%20Expanded%20Tension-Compression%20Design%20Space%20in%20Polyhedral%20Graphic%20Statics.pdf">PDF</a><button type="button" data-bibtex="@inproceedings{Chai-2025-Graphic-Statics,
+  author = {Hua Chai and Yao Lu and Yefan Zhi and Masoud Akbarzadeh},
+  booktitle = {Advances in Architectural Geometry 2025},
+  title = {Merged Force Diagrams for Expanded Tension-Compression Design Space in Polyhedral Graphic Statics},
+  year = {2025},
+  address = {Cambridge, MA, USA},
+  editor = {Caitlin Mueller and Konstantinos Gavriil and John Ochsendorf and Iman Fayyad and Jonathan Rabagliati},
+  month = {Nov 16-19},
+  pages = {1--18},
+  keywords = {Structural form-finding, tension-compression structure, algebraic three-dimensional Graphic Statics, Polyhedral Graphic Statics, merge force diagrams}
+}" data-copied="Copied">Copy BibTeX</button></p></div></article></section><section id="modeling-and-toolpath-design-for"><h2>Modeling and Toolpath Design for Multi-Material Extrusion</h2><div class="prose"><p><em><a href="/projects/multi-material-printing/">Multi-material extrusion with gradient composition and transition</a></em> allows complex forms to have <em>locally tailored materials</em> without compromising structural integrity. I have created <em>modeling methods</em> that encode <em>gradient material information</em> in 3D-printable objects, and developed <em>toolpath planning algorithms</em> for gradient multi-material extrusion that <em>maximize material fidelity and minimize waste</em>⁠<sup><a href="#Zhi-2026-Multi-Material-3DP">1</a></sup>. With collaborators in hardware and material development⁠<sup><a href="#Teng-2025-Multi-Material-3DP">2</a></sup>, we have designed and fabricated multi-material objects that are <em>structurally efficient</em>⁠<sup><a href="#Teng-2023-Multi-Material-3DP">3</a></sup> and carry local functionalities such as <em>variable insulation</em>⁠<sup><a href="#Teng-2024-Multi-Material-3DP">4</a></sup> and <em>variable stiffness</em>⁠<sup><a href="#Teng-2026-Multi-Material-3DP">5</a></sup>. By introducing active material, the method also realizes <em><a href="/projects/deployable-structures/">large-scale 4D printing</a></em>⁠<sup><a href="#Teng-2026-Self-Folding">6</a></sup> where the printed objects can self-fold/morph over time.</p>
+</div><div class="strip"><a class="card" aria-label="Ovenbird: 3D Printing Slicer Plugin" href="/projects/ovenbird/"><img src="/_astro/cover.nvNSvKGS_ZRL8Xv.webp" srcset="/_astro/cover.nvNSvKGS_3f1GC.webp 480w, /_astro/cover.nvNSvKGS_2nVMCX.webp 800w, /_astro/cover.nvNSvKGS_2q2vbh.webp 1200w" alt sizes="(min-width: 1160px) 260px, 46vw" loading="lazy" decoding="async" width="1890" height="1063"><div class="peek"><h4>Ovenbird: 3D Printing Slicer Plugin</h4><p>A Grasshopper plugin that generates, analyzes, and optimizes toolpaths for large-format concrete and multi-material 3D printing.</p><p class="meta">Rhino / Grasshopper · 2022 – Present</p></div></a><a class="card" aria-label="Gradient Multi-Material 3D Printing" href="/projects/multi-material-printing/"><img src="/_astro/insulation-wall.BV7hSEzA_Z2c0LA5.webp" srcset="/_astro/insulation-wall.BV7hSEzA_Z1qUHBr.webp 480w, /_astro/insulation-wall.BV7hSEzA_2dmcYt.webp 800w, /_astro/insulation-wall.BV7hSEzA_1qyq4j.webp 1200w" alt sizes="(min-width: 1160px) 260px, 46vw" loading="lazy" decoding="async" width="1920" height="1080"><div class="peek"><h4>Gradient Multi-Material 3D Printing</h4><p>Hardware, models, and toolpaths for multi-material extrusion with gradient composition and transition through a single nozzle.</p><p class="meta">2023 – 2026 · ACADIA 2024 Best Paper Award (Runner-Up)</p></div></a><a class="card" aria-label="3D-Printed Deployable Structures" href="/projects/deployable-structures/"><img src="/_astro/cover.fkmVw7Xl_ZvRhG7.webp" srcset="/_astro/cover.fkmVw7Xl_Z1sbuOY.webp 480w, /_astro/cover.fkmVw7Xl_Rvg6m.webp 800w, /_astro/cover.fkmVw7Xl_1dlgXS.webp 1200w" alt sizes="(min-width: 1160px) 260px, 46vw" loading="lazy" decoding="async" width="2001" height="1126"><div class="peek"><h4>3D-Printed Deployable Structures</h4><p>Multi-material lattices printed flat that fold themselves into a curved canopy as they dry, without molds.</p><p class="meta">2023 – Present</p></div></a></div><div class="section-head sub"><h3>Selected Publications</h3><div class="seg" role="group" aria-label="Authors" data-names><span>Authors</span><button type="button" value="short" aria-pressed="true">Short</button><button type="button" value="full" aria-pressed="false">Full</button></div></div><article class="pub" id="Zhi-2026-Multi-Material-3DP"><span class="anchor" id="As-Continuous-As-PossibleMulti-MaterialExtrusionwithGradient"></span><img src="/_astro/Zhi-2026-Multi-Material-3DP.D1zDza1W_phqHm.webp" srcset="/_astro/Zhi-2026-Multi-Material-3DP.D1zDza1W_Z1VdP4k.webp 240w, /_astro/Zhi-2026-Multi-Material-3DP.D1zDza1W_2qkGvD.webp 480w" alt sizes="160px" loading="lazy" decoding="async" width="960" height="540"><div><h3><span class="num">1.</span> As-Continuous-As-Possible Multi-Material Extrusion with Gradient Composition and Transition</h3><p class="authors"><span class="short"><span class="me">Y. Zhi</span>, T. Teng, M. Akbarzadeh</span><span class="full"><span class="me">Yefan Zhi</span>, Teng Teng, Masoud Akbarzadeh</span></p><p class="meta"><span>ACADIA 2026</span><i> Detroit, Michigan, USA</i></p><p class="links"><a href="/projects/multi-material-printing/">Project: Gradient Multi-Material 3D Printing</a><a href="/projects/ovenbird/">Software: Ovenbird</a><a href="https://github.com/yefan-zhi/yefan-zhi-publications/blob/main/029%20As-Continuous-As-Possible%20Multi-Material%20Extrusion%20with%20Gradient%20Composition%20and%20Transition%20(Author's%20Version).pdf">Author&#39;s Version</a><button type="button" data-bibtex="@InProceedings{Zhi-2026-Multi-Material-3DP,
+  author    = {Yefan Zhi and Teng Teng and Masoud Akbarzadeh},
+  booktitle = {Proceedings of the 46th Annual Conference of the Association for Computer-Aided Design in Architecture (ACADIA)},
+  title     = {As-Continuous-As-Possible Multi-Material Extrusion with Gradient Composition and Transition},
+  year      = {2026},
+  address   = {Detroit, MI, USA},
+  editor    = {Teng Teng and Sara Codarin and Gretchen Wilkins},
+  month     = {October 22-24},
+  publisher = {Association for Computer-Aided Design in Architecture (ACADIA)}
+}" data-copied="Copied">Copy BibTeX</button></p></div></article><article class="pub" id="Teng-2025-Multi-Material-3DP"><span class="anchor" id="PrototypingHigh-FidelityMultifunctionalObjectsUsing"></span><img src="/_astro/Teng-2025-Multi-Material-3DP.DztWsM8Y_sAvCc.webp" srcset="/_astro/Teng-2025-Multi-Material-3DP.DztWsM8Y_ZG2wnt.webp 240w, /_astro/Teng-2025-Multi-Material-3DP.DztWsM8Y_1xQpTI.webp 480w" alt sizes="160px" loading="lazy" decoding="async" width="960" height="539"><div><h3><span class="num">2.</span> Prototyping High-Fidelity Multifunctional Objects Using Single-Nozzle Multi-Filament Additive Manufacturing System with Active Mixing</h3><p class="authors"><span class="short">T. Teng, <span class="me">Y. Zhi</span>, M. Akbarzadeh</span><span class="full">Teng Teng, <span class="me">Yefan Zhi</span>, Masoud Akbarzadeh</span></p><p class="meta"><span>Materials & Design 2025</span><strong class="impact"> IF=8.4</strong></p><p class="links"><a href="/projects/multi-material-printing/">Project: Gradient Multi-Material 3D Printing</a><a href="https://psl.design.upenn.edu/project/prototyping-high-fidelity-multifunctional-objects-using-single-nozzle-multi-filament-additive-manufacturing-system-with-active-mixing/">Lab Project Page</a><a href="https://www.sciencedirect.com/science/article/pii/S0264127524008542">Paper</a><a href="https://github.com/yefan-zhi/yefan-zhi-publications/blob/main/010%20Prototyping%20high-fidelity%20multifunctional%20objects%20using%20single-nozzle%20multi-filament%20additive%20manufacturing%20system%20with%20active%20mixing.pdf">PDF</a><button type="button" data-bibtex="@article{Teng-2025-Multi-Material-3DP,
+  author = {Teng Teng and Yefan Zhi and Masoud Akbarzadeh},
+  journal = {Materials &amp; Design},
+  title = {Prototyping high-fidelity multifunctional objects using single-nozzle multi-filament additive manufacturing system with active mixing},
+  year = {2025},
+  pages = {113479},
+  volume = {249},
+  doi = {10.1016/j.matdes.2024.113479},
+  publisher = {Elsevier BV},
+  url = {http://dx.doi.org/10.1016/j.matdes.2024.113479}
+}" data-copied="Copied">Copy BibTeX</button></p></div></article><article class="pub" id="Teng-2023-Multi-Material-3DP"><span class="anchor" id="ContinuousMulti-Filament3DPrintingfor"></span><img src="/_astro/Teng-2023-Multi-Material-3DP.DVkH9Fy0_Z1YXleJ.webp" srcset="/_astro/Teng-2023-Multi-Material-3DP.DVkH9Fy0_ic72C.webp 240w, /_astro/Teng-2023-Multi-Material-3DP.DVkH9Fy0_2x64kO.webp 480w" alt sizes="160px" loading="lazy" decoding="async" width="960" height="540"><div><h3><span class="num">3.</span> Continuous Multi-Filament 3D Printing for Tension-Compression Structure Components</h3><p class="authors"><span class="short">T. Teng, <span class="me">Y. Zhi</span>, K.-H. Yu, S. Yang, M. Akbarzadeh</span><span class="full">Teng Teng, <span class="me">Yefan Zhi</span>, Kun-Hao Yu, Shu Yang, Masoud Akbarzadeh</span></p><p class="meta"><span>IASS 2023</span><i> Melbourne, Australia</i></p><p class="links"><a href="/projects/multi-material-printing/">Project: Gradient Multi-Material 3D Printing</a><a href="https://psl.design.upenn.edu/project/continuous-multi-filament-3d-printing/">Lab Project Page</a><a href="https://www.ingentaconnect.com/contentone/iass/piass/2023/00002023/00000025/art00012">Paper</a><a href="https://github.com/yefan-zhi/yefan-zhi-publications/blob/main/002%20Continuous%20multi-filament%203D%20printing%20for%20tension-compression%20structure%20components.pdf">PDF</a><button type="button" data-bibtex="@inproceedings{Teng-2023-Multi-Material-3DP,
+  author = {Teng, Teng and Zhi, Yefan and Yu, Kun-Hao and Yang, Shu and Akbarzadeh, Masoud},
+  booktitle = {Proceedings of the IASS 2023 symposium: Integration of Design and Fabrication},
+  title = {Continuous multi-filament {3D} printing for tension-compression structure components},
+  year = {2023},
+  address = {Melbourne, Australia},
+  editor = {Y.M. Xie and J. Burry and T.U. Lee and J. Ma},
+  month = {July 10-14},
+  pages = {126-138},
+  isbn = {978-0-646-87830-0}
+}" data-copied="Copied">Copy BibTeX</button></p></div></article><article class="pub" id="Teng-2024-Multi-Material-3DP"><span class="anchor" id="FunctionallyGradedArchitecturalMaterialsIntegrated"></span><img src="/_astro/Teng-2024-Multi-Material-3DP.BdQ75fF__ZctCw9.webp" srcset="/_astro/Teng-2024-Multi-Material-3DP.BdQ75fF__Z1m7FwO.webp 240w, /_astro/Teng-2024-Multi-Material-3DP.BdQ75fF__RLgKn.webp 480w" alt sizes="160px" loading="lazy" decoding="async" width="960" height="539"><div><h3><span class="num">4.</span> Functionally Graded Architectural Materials: Integrated and Tailored Thermal Insulation through Gradient Multimaterial Additive Manufacturing for Masonry Architectural Components</h3><p class="authors"><span class="short">T. Teng, <span class="me">Y. Zhi</span>, M. Akbarzadeh</span><span class="full">Teng Teng, <span class="me">Yefan Zhi</span>, Masoud Akbarzadeh</span></p><p class="meta"><span>ACADIA 2024</span><i> Banff, Canada</i><strong class="award"> <a href="http://old.acadia.org/news/D7KHE9">Best Paper Award (Runner-Up)</a></strong></p><p class="links"><a href="/projects/multi-material-printing/">Project: Gradient Multi-Material 3D Printing</a><a href="https://psl.design.upenn.edu/project/integrated-and-tailored-thermal-insulation-through-gradient-multimaterial-additive-manufacturing-for-masonry-architectural-components/">Lab Project Page</a><a href="https://psl.design.upenn.edu/Publications/#functionally-graded-architectural-materials">Paper</a><a href="https://github.com/yefan-zhi/yefan-zhi-publications/blob/main/009%20Functionally%20Graded%20Architectural%20Materials%20Integrated%20and%20Tailored%20Thermal%20Insulation%20through%20Gradient%20Multimaterial%20Additive%20Manufacturing%20for%20Masonry%20Architectural%20Components.pdf">PDF</a><button type="button" data-bibtex="@inproceedings{Teng-2024-Multi-Material-3DP,
+  author = {Teng Teng and Yefan Zhi and Masoud Akbarzadeh},
+  booktitle = {Proceedings of the 44th Annual Conference of the Association for Computer-Aided Design in Architecture (ACADIA)},
+  title = {Functionally Graded Architectural Materials: Integrated and Tailored Thermal Insulation through Gradient Multimaterial Additive Manufacturing for Masonry Architectural Components},
+  year = {2024},
+  address = {Banff, AB, Canada},
+  month = {November 14-16},
+  pages = {1--11}
+}" data-copied="Copied">Copy BibTeX</button></p></div></article><article class="pub" id="Teng-2026-Multi-Material-3DP"><span class="anchor" id="EmbodiedMaterialGradientsReframing3D-Printed"></span><img src="/_astro/footwear.BlN7rQzo_1Yuybx.webp" srcset="/_astro/footwear.BlN7rQzo_FfyIs.webp 240w, /_astro/footwear.BlN7rQzo_Zk234L.webp 480w" alt sizes="160px" loading="lazy" decoding="async" width="960" height="540"><div><h3><span class="num">5.</span> Embodied Material Gradients: Reframing 3D-Printed Footwear through Circular Multi-Material Fabrication</h3><p class="authors"><span class="short">T. Teng, <span class="me">Y. Zhi</span></span><span class="full">Teng Teng, <span class="me">Yefan Zhi</span></span></p><p class="meta"><span>ACADIA 2026</span><i> Detroit, Michigan, USA</i></p><p class="links"><a href="/projects/multi-material-printing/">Project: Gradient Multi-Material 3D Printing</a><button type="button" data-bibtex="@inproceedings{Teng-2026-Multi-Material-3DP,
+    author = {Teng Teng and Yefan Zhi},
+    booktitle = {Proceedings of the 46th Annual Conference of the Association for Computer-Aided Design in Architecture (ACADIA)},
+    title = {Embodied Material Gradients: Reframing 3D-Printed Footwear through Circular Multi-Material Fabrication},
+    year = {2026},
+    address = {Detroit, MI, USA},
+    editor = {Teng Teng and Sara Codarin and Gretchen Wilkins},
+    month = {October 22-24},
+    publisher = {Association for Computer-Aided Design in Architecture (ACADIA)}
+}" data-copied="Copied">Copy BibTeX</button></p></div></article><article class="pub" id="Teng-2026-Self-Folding"><span class="anchor" id="3D-PrintedMulti-MaterialDeployableStructuresProgrammable"></span><img src="/_astro/Teng-2026-Self-Folding.CSr5VcYF_Z6yXuh.webp" srcset="/_astro/Teng-2026-Self-Folding.CSr5VcYF_1lob68.webp 240w, /_astro/Teng-2026-Self-Folding.CSr5VcYF_Z1BfwGU.webp 480w" alt sizes="160px" loading="lazy" decoding="async" width="960" height="540"><div><h3><span class="num">6.</span> 3D-Printed Multi-Material Deployable Structures: Programmable Shape Transformation through Additive Manufacturing</h3><p class="authors"><span class="short">T. Teng, <span class="me">Y. Zhi</span>, Y. Yang, M. Akbarzadeh</span><span class="full">Teng Teng, <span class="me">Yefan Zhi</span>, Yi Yang, Masoud Akbarzadeh</span></p><p class="meta"><span>IASS 2026</span><i> Turin, Italy</i></p><p class="links"><a href="/projects/multi-material-printing/">Project: Gradient Multi-Material 3D Printing</a><a href="/projects/deployable-structures/">Project: 3D-Printed Deployable Structures</a><a href="https://github.com/yefan-zhi/yefan-zhi-publications/blob/main/023%203D-Printed%20Multi-Material%20Deployable%20Structures%20Programmable%20Shape%20Transformation%20through%20Additive%20Manufacturing.pdf">PDF</a><button type="button" data-bibtex="@InProceedings{Teng-2026-Self-Folding,
+  author    = {Teng, Teng and Zhi, Yefan and Yang, Yi and Akbarzadeh, Masoud},
+  booktitle = {Proceedings of the IASS 2026 Symposium: R-Evolution of Shapes: Sustainability, Re-Use, and new Design Paradigms},
+  title     = {3D-Printed Multi-Material Deployable Structures: Programmable Shape Transformation through Additive Manufacturing},
+  year      = {2026},
+  address   = {Turin, Italy},
+  editor    = {Manuello Bertetto, A. and Gabriele, S. and Marmo, F. and Micheletti, A.},
+  month     = {Sept 14-18},
+  pages     = {1-10},
+}" data-copied="Copied">Copy BibTeX</button></p></div></article></section><section id="patents"><h2>Patents</h2><article class="pub" id="patent-anticlastic"><img src="/_astro/form-finding.3Qse0JTU_1NMqBd.webp" srcset="/_astro/form-finding.3Qse0JTU_Z2rUGFw.webp 240w, /_astro/form-finding.3Qse0JTU_RcdOW.webp 480w" alt sizes="160px" loading="lazy" decoding="async" width="2000" height="1125"><div><h3>Design Fabrication for Modular Structure with Anticlastic Surface</h3><p class="authors">Masoud Akbarzadeh</p><p class="meta">Patent pending, US 2026/0310167 A1, filed April 6, 2026. Assigned to the Trustees of the University of Pennsylvania</p><p class="links"><a href="/projects/diamanti/">Project: Diamanti</a><a href="https://www.freepatentsonline.com/y2026/0310167.html">Patent</a></p></div></article><article class="pub" id="patent-single-nozzle"><img src="/_astro/method-printer.DTtbI8GN_2lzEkh.webp" srcset="/_astro/method-printer.DTtbI8GN_Z2l8tY3.webp 240w, /_astro/method-printer.DTtbI8GN_2vKOpR.webp 480w" alt sizes="160px" loading="lazy" decoding="async" width="2240" height="1260"><div><h3>Single-Nozzle Multi-Filament System for Fused Deposition Modeling Printer Systems</h3><p class="authors">Teng Teng, <span class="me">Yefan Zhi</span>, Masoud Akbarzadeh</p><p class="meta">Patent pending, Application No. 63/551,550, filed February 9, 2024. Assigned to the Trustees of the University of Pennsylvania</p><p class="links"><a href="/projects/multi-material-printing/">Project: Gradient Multi-Material 3D Printing</a></p></div></article></section></main><button id="top" class="icon-link" type="button" title="Back to top" aria-label="Back to top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg>
+</button><footer class="site-footer"><div class="wrap"><p class="icons"><a class="icon-link" href="mailto:yefanzhi@design.upenn.edu" title="Email" aria-label="Email"><svg aria-hidden="true" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z"/></svg></a><a class="icon-link" href="https://scholar.google.com/citations?user=jv_g34UAAAAJ&amp;hl=en" title="Google Scholar" aria-label="Google Scholar"><svg aria-hidden="true" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M390.9 298.5s0 .1 .1 .1c9.2 19.4 14.4 41.1 14.4 64-.1 82.5-66.9 149.4-149.4 149.4S106.7 445.1 106.7 362.7c0-22.9 5.2-44.6 14.4-64 1.7-3.6 3.6-7.2 5.6-10.7 4.4-7.6 9.4-14.7 15-21.3 27.4-32.6 68.5-53.3 114.4-53.3 33.6 0 64.6 11.1 89.6 29.9 9.1 6.9 17.4 14.7 24.8 23.5 5.6 6.6 10.6 13.8 15 21.3 2 3.4 3.8 7 5.5 10.5l-.1-.1zm26.4-18.8c-30.1-58.4-91-98.4-161.3-98.4s-131.2 40-161.3 98.4l-94.7-77 256-202.7 256 202.7-94.7 77.1 0-.1z"/></svg></a><a class="icon-link" href="https://github.com/yefan-zhi" title="GitHub" aria-label="GitHub"><svg aria-hidden="true" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"/></svg></a><a class="icon-link" href="https://www.linkedin.com/in/yefanzhi/" title="LinkedIn" aria-label="LinkedIn"><svg aria-hidden="true" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M416 32L31.9 32C14.3 32 0 46.5 0 64.3L0 447.7C0 465.5 14.3 480 31.9 480L416 480c17.6 0 32-14.5 32-32.3l0-383.4C448 46.5 433.6 32 416 32zM135.4 416l-66.4 0 0-213.8 66.5 0 0 213.8-.1 0zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77zM384.3 416l-66.4 0 0-104c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9l0 105.8-66.4 0 0-213.8 63.7 0 0 29.2 .9 0c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9l0 117.2z"/></svg></a><a class="icon-link" href="https://instagram.com/yefan_zhi" title="Instagram" aria-label="Instagram"><svg aria-hidden="true" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M224.3 141a115 115 0 1 0 -.6 230 115 115 0 1 0 .6-230zm-.6 40.4a74.6 74.6 0 1 1 .6 149.2 74.6 74.6 0 1 1 -.6-149.2zm93.4-45.1a26.8 26.8 0 1 1 53.6 0 26.8 26.8 0 1 1 -53.6 0zm129.7 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM399 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg></a></p><button id="theme" class="icon-link" type="button" data-name="Color theme" data-auto="Auto" data-light="Light" data-dark="Dark" aria-label="Color theme"><span data-for="auto"><svg aria-hidden="true" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M448 256c0-106-86-192-192-192l0 384c106 0 192-86 192-192zM0 256a256 256 0 1 1 512 0 256 256 0 1 1 -512 0z"/></svg></span><span data-for="light"><svg aria-hidden="true" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><circle cx="256" cy="256" r="112"/><path fill="none" stroke="currentColor" stroke-width="44" stroke-linecap="round" d="M256 72V24M256 440v48M72 256H24M440 256h48M125.9 125.9L92 92M386.1 386.1L420 420M125.9 386.1L92 420M386.1 125.9L420 92"/></svg>
+</span><span data-for="dark"><svg aria-hidden="true" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M256 0C114.6 0 0 114.6 0 256S114.6 512 256 512c68.8 0 131.3-27.2 177.3-71.4 7.3-7 9.4-17.9 5.3-27.1s-13.7-14.9-23.8-14.1c-4.9 .4-9.8 .6-14.8 .6-101.6 0-184-82.4-184-184 0-72.1 41.5-134.6 102.1-164.8 9.1-4.5 14.3-14.3 13.1-24.4S322.6 8.5 312.7 6.3C294.4 2.2 275.4 0 256 0z"/></svg></span></button></div></footer><script type="module">var e=document.documentElement,t=document.querySelector(`#theme`),n=[`auto`,`light`,`dark`],r=()=>e.dataset.theme??`auto`,i=()=>{t.title=`${t.dataset.name}: ${t.dataset[r()]}`,t.setAttribute(`aria-label`,t.title)};i(),t.addEventListener(`click`,()=>{let t=n[(n.indexOf(r())+1)%n.length];t===`auto`?delete e.dataset.theme:e.dataset.theme=t;try{localStorage.setItem(`theme`,t)}catch{}i()});var a=document.querySelector(`#top`),o=()=>a.classList.toggle(`show`,scrollY>innerHeight*1.5);o(),addEventListener(`scroll`,o,{passive:!0}),a.addEventListener(`click`,()=>{document.querySelector(`.brand`).focus({preventScroll:!0}),scrollTo({top:0})}),document.querySelector(`.lang`).addEventListener(`click`,function(){this.search=location.search,this.hash=location.hash});</script></body></html>
